@@ -11405,6 +11405,35 @@ export const patterns: Pattern[] = [
         return list(result)`,
     companies: ['Facebook', 'Google', 'Amazon', 'Microsoft', 'Bloomberg']
 },
+{
+    id: 'bt-58',
+    title: 'Increasing Subsequences',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/non-decreasing-subsequences/',
+    description: 'Given an integer array nums, return all the different possible non-decreasing subsequences of the given array with at least two elements. You may return the answer in any order.',
+    language: 'python',
+    solution: `class Solution:
+    def findSubsequences(self, nums: List[int]) -> List[List[int]]:
+        result = []
+
+        def backtrack(start, current):
+            if len(current) >= 2:
+                result.append(current[:])
+            used = set()
+            for i in range(start, len(nums)):
+                if nums[i] in used:
+                    continue
+                if current and nums[i] < current[-1]:
+                    continue
+                used.add(nums[i])
+                current.append(nums[i])
+                backtrack(i + 1, current)
+                current.pop()
+
+        backtrack(0, [])
+        return result`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Bloomberg']
+},
     
     ]
   },
