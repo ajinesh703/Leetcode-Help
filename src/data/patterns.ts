@@ -11362,6 +11362,50 @@ export const patterns: Pattern[] = [
         return result`,
     companies: ['Google', 'Facebook', 'Amazon', 'Microsoft', 'Uber']
 },
+{
+    id: 'bt-57',
+    title: 'Remove Invalid Parentheses',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/remove-invalid-parentheses/',
+    description: 'Given a string s that contains parentheses and letters, remove the minimum number of invalid parentheses to make the input string valid. Return all the possible results in any order.',
+    language: 'python',
+    solution: `class Solution:
+    def removeInvalidParentheses(self, s: str) -> List[str]:
+        left_rem = right_rem = 0
+        for ch in s:
+            if ch == '(':
+                left_rem += 1
+            elif ch == ')':
+                if left_rem > 0:
+                    left_rem -= 1
+                else:
+                    right_rem += 1
+
+        result = set()
+
+        def backtrack(index, open_count, close_count, l_rem, r_rem, path):
+            if index == len(s):
+                if l_rem == 0 and r_rem == 0:
+                    result.add(''.join(path))
+                return
+            ch = s[index]
+            if ch == '(' and l_rem > 0:
+                backtrack(index + 1, open_count, close_count, l_rem - 1, r_rem, path)
+            if ch == ')' and r_rem > 0:
+                backtrack(index + 1, open_count, close_count, l_rem, r_rem - 1, path)
+            path.append(ch)
+            if ch != '(' and ch != ')':
+                backtrack(index + 1, open_count, close_count, l_rem, r_rem, path)
+            elif ch == '(':
+                backtrack(index + 1, open_count + 1, close_count, l_rem, r_rem, path)
+            elif close_count < open_count:
+                backtrack(index + 1, open_count, close_count + 1, l_rem, r_rem, path)
+            path.pop()
+
+        backtrack(0, 0, 0, left_rem, right_rem, [])
+        return list(result)`,
+    companies: ['Facebook', 'Google', 'Amazon', 'Microsoft', 'Bloomberg']
+},
     
     ]
   },
