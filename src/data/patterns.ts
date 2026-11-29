@@ -11435,6 +11435,29 @@ export const patterns: Pattern[] = [
         return result`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Bloomberg']
 },
+{
+    id: 'bt-59',
+    title: 'Path with Maximum Gold',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/path-with-maximum-gold/',
+    description: 'Given an m x n grid where each cell holds some amount of gold, return the maximum amount of gold you can collect. You can start and stop at any cell with gold, move in four directions, and never visit a cell twice or a cell with 0 gold.',
+    language: 'python',
+    solution: `class Solution:
+    def getMaximumGold(self, grid: List[List[int]]) -> int:
+        rows, cols = len(grid), len(grid[0])
+
+        def dfs(r, c):
+            if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] == 0:
+                return 0
+            gold = grid[r][c]
+            grid[r][c] = 0
+            best = max(dfs(r + 1, c), dfs(r - 1, c), dfs(r, c + 1), dfs(r, c - 1))
+            grid[r][c] = gold
+            return gold + best
+
+        return max(dfs(r, c) for r in range(rows) for c in range(cols))`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Adobe']
+},
     
     ]
   },
