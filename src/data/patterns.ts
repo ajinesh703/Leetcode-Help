@@ -11457,6 +11457,38 @@ export const patterns: Pattern[] = [
         return max(dfs(r, c) for r in range(rows) for c in range(cols))`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Adobe']
 },
+{
+    id: 'bt-60',
+    title: 'N-Queens II',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/n-queens-ii/',
+    description: 'The n-queens puzzle is the problem of placing n queens on an n x n chessboard such that no two queens attack each other. Given an integer n, return the number of distinct solutions to the n-queens puzzle.',
+    language: 'python',
+    solution: `class Solution:
+    def totalNQueens(self, n: int) -> int:
+        cols = set()
+        diag1 = set()  # row - col
+        diag2 = set()  # row + col
+
+        def backtrack(row):
+            if row == n:
+                return 1
+            count = 0
+            for col in range(n):
+                if col in cols or (row - col) in diag1 or (row + col) in diag2:
+                    continue
+                cols.add(col)
+                diag1.add(row - col)
+                diag2.add(row + col)
+                count += backtrack(row + 1)
+                cols.remove(col)
+                diag1.remove(row - col)
+                diag2.remove(row + col)
+            return count
+
+        return backtrack(0)`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Bloomberg']
+},
     
     ]
   },
