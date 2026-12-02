@@ -11680,6 +11680,38 @@ export const patterns: Pattern[] = [
         return result`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Bloomberg']
 },
+{
+    id: 'bt-67',
+    title: 'Fair Distribution of Cookies',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/fair-distribution-of-cookies/',
+    description: 'Given an array cookies where cookies[i] is the number of cookies in the ith bag and an integer k children, distribute all bags so the maximum total cookies any one child receives (the unfairness) is minimized. Return that minimum unfairness.',
+    language: 'python',
+    solution: `class Solution:
+    def distributeCookies(self, cookies: List[int], k: int) -> int:
+        children = [0] * k
+        best = float('inf')
+
+        def backtrack(i):
+            nonlocal best
+            if i == len(cookies):
+                best = min(best, max(children))
+                return
+            seen = set()
+            for c in range(k):
+                if children[c] in seen:
+                    continue
+                if children[c] + cookies[i] >= best:
+                    continue
+                seen.add(children[c])
+                children[c] += cookies[i]
+                backtrack(i + 1)
+                children[c] -= cookies[i]
+
+        backtrack(0)
+        return best`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Uber']
+},
     
     ]
   },
