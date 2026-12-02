@@ -11560,6 +11560,31 @@ export const patterns: Pattern[] = [
         return dfs(start[0], start[1], walkable)`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
 },
+{
+    id: 'bt-63',
+    title: 'Maximum Length of a Concatenated String with Unique Characters',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/',
+    description: 'Given an array of strings arr, return the maximum possible length of a string formed by concatenating a subsequence of arr that has unique characters.',
+    language: 'python',
+    solution: `class Solution:
+    def maxLength(self, arr: List[str]) -> int:
+        candidates = [w for w in arr if len(set(w)) == len(w)]
+        best = 0
+
+        def backtrack(index, used):
+            nonlocal best
+            best = max(best, len(used))
+            for i in range(index, len(candidates)):
+                word_set = set(candidates[i])
+                if used & word_set:
+                    continue
+                backtrack(i + 1, used | word_set)
+
+        backtrack(0, set())
+        return best`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Bloomberg']
+},
     
     ]
   },
