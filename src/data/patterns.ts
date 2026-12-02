@@ -11711,6 +11711,33 @@ export const patterns: Pattern[] = [
         return best`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Uber']
 },
+{
+    id: 'bt-68',
+    title: 'Binary Watch',
+    difficulty: 'Easy',
+    leetcodeUrl: 'https://leetcode.com/problems/binary-watch/',
+    description: 'A binary watch has 4 LEDs for hours (0-11) and 6 LEDs for minutes (0-59). Given an integer turnedOn which is the number of LEDs that are currently on, return all possible times the watch could represent.',
+    language: 'python',
+    solution: `class Solution:
+    def readBinaryWatch(self, turnedOn: int) -> List[str]:
+        result = []
+
+        def backtrack(start, count, hours, minutes):
+            if hours > 11 or minutes > 59:
+                return
+            if count == turnedOn:
+                result.append(f"{hours}:{minutes:02d}")
+                return
+            for i in range(start, 10):
+                if i < 4:
+                    backtrack(i + 1, count + 1, hours + (1 << i), minutes)
+                else:
+                    backtrack(i + 1, count + 1, hours, minutes + (1 << (i - 4)))
+
+        backtrack(0, 0, 0, 0)
+        return result`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Apple', 'Samsung']
+},
     
     ]
   },
