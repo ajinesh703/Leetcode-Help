@@ -11490,6 +11490,41 @@ export const patterns: Pattern[] = [
         return backtrack(0)`,
     companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Bloomberg']
 },
+{
+    id: 'bt-61',
+    title: 'Number of Squareful Arrays',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/number-of-squareful-arrays/',
+    description: 'An array is squareful if the sum of every pair of adjacent elements is a perfect square. Given an integer array nums, return the number of permutations of nums that are squareful.',
+    language: 'python',
+    solution: `class Solution:
+    def numSquarefulPerms(self, nums: List[int]) -> int:
+        from collections import Counter
+        import math
+
+        count = Counter(nums)
+
+        def is_square(x):
+            r = math.isqrt(x)
+            return r * r == x
+
+        def backtrack(last, remaining):
+            if remaining == 0:
+                return 1
+            total = 0
+            for num in list(count.keys()):
+                if count[num] == 0:
+                    continue
+                if last is not None and not is_square(last + num):
+                    continue
+                count[num] -= 1
+                total += backtrack(num, remaining - 1)
+                count[num] += 1
+            return total
+
+        return backtrack(None, len(nums))`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Airbnb']
+},
     
     ]
   },
