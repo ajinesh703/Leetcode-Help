@@ -11739,6 +11739,38 @@ export const patterns: Pattern[] = [
         return result`,
     companies: ['Google', 'Amazon', 'Facebook', 'Apple', 'Samsung']
 },
+{
+    id: 'bt-69',
+    title: 'Maximum Score Words Formed by Letters',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/maximum-score-words-formed-by-letters/',
+    description: 'Given a list of words, a list of single letters (might be repeating) and the score of every character, return the maximum score of any valid set of words formed by using the given letters. Each letter can be used at most once and each word can be used at most once.',
+    language: 'python',
+    solution: `class Solution:
+    def maxScoreWords(self, words: List[str], letters: List[str], score: List[int]) -> int:
+        from collections import Counter
+
+        available = Counter(letters)
+
+        def word_score(w):
+            return sum(score[ord(c) - ord('a')] for c in w)
+
+        def backtrack(i):
+            if i == len(words):
+                return 0
+            best = backtrack(i + 1)
+            need = Counter(words[i])
+            if all(available[c] >= cnt for c, cnt in need.items()):
+                for c, cnt in need.items():
+                    available[c] -= cnt
+                best = max(best, word_score(words[i]) + backtrack(i + 1))
+                for c, cnt in need.items():
+                    available[c] += cnt
+            return best
+
+        return backtrack(0)`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Adobe']
+},
     
     ]
   },
