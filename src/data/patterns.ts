@@ -11613,6 +11613,30 @@ export const patterns: Pattern[] = [
         return result[k - 1] if len(result) >= k else ''`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Adobe']
 },
+{
+    id: 'bt-65',
+    title: 'Permutation Sequence',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/permutation-sequence/',
+    description: 'The set [1, 2, 3, ..., n] contains n! unique permutations. Given n and k, return the kth permutation sequence when all permutations are listed in order.',
+    language: 'python',
+    solution: `class Solution:
+    def getPermutation(self, n: int, k: int) -> str:
+        from math import factorial
+
+        digits = [str(i) for i in range(1, n + 1)]
+        k -= 1
+        result = []
+
+        for i in range(n, 0, -1):
+            block = factorial(i - 1)
+            idx = k // block
+            result.append(digits.pop(idx))
+            k %= block
+
+        return ''.join(result)`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Twitter']
+},
     
     ]
   },
