@@ -11525,6 +11525,41 @@ export const patterns: Pattern[] = [
         return backtrack(None, len(nums))`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Airbnb']
 },
+{
+    id: 'bt-62',
+    title: 'Unique Paths III',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/unique-paths-iii/',
+    description: 'Given a grid where 1 is the start, 2 is the end, 0 is an empty square and -1 is an obstacle, return the number of 4-directional walks from the start to the end that walk over every non-obstacle square exactly once.',
+    language: 'python',
+    solution: `class Solution:
+    def uniquePathsIII(self, grid: List[List[int]]) -> int:
+        rows, cols = len(grid), len(grid[0])
+        walkable = 0
+        start = (0, 0)
+
+        for r in range(rows):
+            for c in range(cols):
+                if grid[r][c] != -1:
+                    walkable += 1
+                if grid[r][c] == 1:
+                    start = (r, c)
+
+        def dfs(r, c, remaining):
+            if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] == -1:
+                return 0
+            if grid[r][c] == 2:
+                return 1 if remaining == 1 else 0
+            temp = grid[r][c]
+            grid[r][c] = -1
+            paths = (dfs(r + 1, c, remaining - 1) + dfs(r - 1, c, remaining - 1) +
+                     dfs(r, c + 1, remaining - 1) + dfs(r, c - 1, remaining - 1))
+            grid[r][c] = temp
+            return paths
+
+        return dfs(start[0], start[1], walkable)`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
+},
     
     ]
   },
