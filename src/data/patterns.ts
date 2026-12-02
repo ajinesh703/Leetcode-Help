@@ -11637,6 +11637,49 @@ export const patterns: Pattern[] = [
         return ''.join(result)`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Twitter']
 },
+{
+    id: 'bt-66',
+    title: 'Construct the Lexicographically Largest Valid Sequence',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/construct-the-lexicographically-largest-valid-sequence/',
+    description: 'Given an integer n, find a sequence of length 2n - 1 where 1 occurs once and every integer from 2 to n occurs twice, with the distance between the two occurrences of each integer i equal to i. Return the lexicographically largest such sequence.',
+    language: 'python',
+    solution: `class Solution:
+    def constructDistancedSequence(self, n: int) -> List[int]:
+        size = 2 * n - 1
+        result = [0] * size
+        used = [False] * (n + 1)
+
+        def backtrack(index):
+            while index < size and result[index] != 0:
+                index += 1
+            if index == size:
+                return True
+            for num in range(n, 0, -1):
+                if used[num]:
+                    continue
+                if num == 1:
+                    result[index] = 1
+                    used[1] = True
+                    if backtrack(index + 1):
+                        return True
+                    result[index] = 0
+                    used[1] = False
+                else:
+                    j = index + num
+                    if j < size and result[j] == 0:
+                        result[index] = result[j] = num
+                        used[num] = True
+                        if backtrack(index + 1):
+                            return True
+                        result[index] = result[j] = 0
+                        used[num] = False
+            return False
+
+        backtrack(0)
+        return result`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Bloomberg']
+},
     
     ]
   },
