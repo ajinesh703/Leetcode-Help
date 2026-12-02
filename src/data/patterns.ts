@@ -11771,6 +11771,32 @@ export const patterns: Pattern[] = [
         return backtrack(0)`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Adobe']
 },
+{
+    id: 'bt-70',
+    title: 'Letter Tile Possibilities',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/letter-tile-possibilities/',
+    description: 'You have n tiles, where each tile has one letter tiles[i] printed on it. Return the number of possible non-empty sequences of letters you can make using the letters printed on those tiles.',
+    language: 'python',
+    solution: `class Solution:
+    def numTilePossibilities(self, tiles: str) -> int:
+        from collections import Counter
+
+        count = Counter(tiles)
+
+        def backtrack():
+            total = 0
+            for ch in count:
+                if count[ch] == 0:
+                    continue
+                count[ch] -= 1
+                total += 1 + backtrack()
+                count[ch] += 1
+            return total
+
+        return backtrack()`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Apple']
+},
     
     ]
   },
