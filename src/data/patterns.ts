@@ -11585,6 +11585,34 @@ export const patterns: Pattern[] = [
         return best`,
     companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Bloomberg']
 },
+{
+    id: 'bt-64',
+    title: 'The k-th Lexicographical String of All Happy Strings of Length n',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/the-k-th-lexicographical-string-of-all-happy-strings-of-length-n/',
+    description: 'A happy string consists only of letters a, b and c, and no two adjacent letters are the same. Given n and k, return the kth string of all happy strings of length n in lexicographical order, or an empty string if there are fewer than k.',
+    language: 'python',
+    solution: `class Solution:
+    def getHappyString(self, n: int, k: int) -> str:
+        result = []
+
+        def backtrack(current):
+            if len(current) == n:
+                result.append(''.join(current))
+                return len(result) == k
+            for ch in 'abc':
+                if current and current[-1] == ch:
+                    continue
+                current.append(ch)
+                if backtrack(current):
+                    return True
+                current.pop()
+            return False
+
+        backtrack([])
+        return result[k - 1] if len(result) >= k else ''`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Adobe']
+},
     
     ]
   },
