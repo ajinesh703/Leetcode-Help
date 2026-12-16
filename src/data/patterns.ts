@@ -11881,6 +11881,31 @@ export const patterns: Pattern[] = [
         return result`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Bloomberg']
 },
+{
+    id: 'bt-74',
+    title: 'Numbers With Same Consecutive Differences',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/numbers-with-same-consecutive-differences/',
+    description: 'Given two integers n and k, return an array of all the integers of length n where the difference between every two consecutive digits is k. The integers should not have leading zeros.',
+    language: 'python',
+    solution: `class Solution:
+    def numsSameConsecDiff(self, n: int, k: int) -> List[int]:
+        result = []
+
+        def backtrack(num, length):
+            if length == n:
+                result.append(num)
+                return
+            last = num % 10
+            for d in {last + k, last - k}:
+                if 0 <= d <= 9:
+                    backtrack(num * 10 + d, length + 1)
+
+        for first in range(1, 10):
+            backtrack(first, 1)
+        return result`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Adobe']
+},
     
     ]
   },
