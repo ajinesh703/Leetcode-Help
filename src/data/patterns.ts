@@ -11964,6 +11964,26 @@ export const patterns: Pattern[] = [
         return best`,
     companies: ['Google', 'Amazon', 'Facebook', 'Bloomberg', 'Airbnb']
 },
+{
+    id: 'bt-77',
+    title: 'Count Sorted Vowel Strings',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/count-sorted-vowel-strings/',
+    description: 'Given an integer n, return the number of strings of length n that consist only of vowels (a, e, i, o, u) and are lexicographically sorted. A string s is lexicographically sorted if s[i] is the same as or comes before s[i+1] in the alphabet.',
+    language: 'python',
+    solution: `class Solution:
+    def countVowelStrings(self, n: int) -> int:
+        def backtrack(remaining, start):
+            if remaining == 0:
+                return 1
+            total = 0
+            for v in range(start, 5):
+                total += backtrack(remaining - 1, v)
+            return total
+
+        return backtrack(n, 0)`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Samsung']
+},
     
     ]
   },
