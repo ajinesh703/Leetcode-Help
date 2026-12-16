@@ -11934,6 +11934,36 @@ export const patterns: Pattern[] = [
         return best`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
 },
+{
+    id: 'bt-76',
+    title: 'Maximum Number of Achievable Transfer Requests',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/',
+    description: 'There are n buildings numbered from 0 to n - 1. Each request is [from, to], an employee moving from one building to another. Return the maximum number of achievable requests such that the net change in employees is zero for every building.',
+    language: 'python',
+    solution: `class Solution:
+    def maximumRequests(self, n: int, requests: List[List[int]]) -> int:
+        balance = [0] * n
+        best = 0
+
+        def backtrack(i, taken):
+            nonlocal best
+            if i == len(requests):
+                if all(b == 0 for b in balance):
+                    best = max(best, taken)
+                return
+            src, dst = requests[i]
+            balance[src] -= 1
+            balance[dst] += 1
+            backtrack(i + 1, taken + 1)
+            balance[src] += 1
+            balance[dst] -= 1
+            backtrack(i + 1, taken)
+
+        backtrack(0, 0)
+        return best`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Bloomberg', 'Airbnb']
+},
     
     ]
   },
