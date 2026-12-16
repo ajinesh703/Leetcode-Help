@@ -11821,6 +11821,41 @@ export const patterns: Pattern[] = [
         return result`,
     companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Uber']
 },
+{
+    id: 'bt-72',
+    title: 'Matchsticks to Square',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/matchsticks-to-square/',
+    description: 'Given an integer array matchsticks where matchsticks[i] is the length of the ith matchstick, return true if you can make a square using all the matchsticks without breaking any. Each matchstick must be used exactly once.',
+    language: 'python',
+    solution: `class Solution:
+    def makesquare(self, matchsticks: List[int]) -> bool:
+        total = sum(matchsticks)
+        if total % 4 != 0:
+            return False
+        side = total // 4
+        matchsticks.sort(reverse=True)
+        if matchsticks[0] > side:
+            return False
+        sides = [0] * 4
+
+        def backtrack(idx):
+            if idx == len(matchsticks):
+                return True
+            seen = set()
+            for i in range(4):
+                if sides[i] + matchsticks[idx] > side or sides[i] in seen:
+                    continue
+                seen.add(sides[i])
+                sides[i] += matchsticks[idx]
+                if backtrack(idx + 1):
+                    return True
+                sides[i] -= matchsticks[idx]
+            return False
+
+        return backtrack(0)`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Bloomberg']
+},
     
     ]
   },
