@@ -11796,6 +11796,30 @@ export const patterns: Pattern[] = [
         return backtrack()`,
     companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Apple']
 },
+{
+    id: 'bt-71',
+    title: 'Combinations',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/combinations/',
+    description: 'Given two integers n and k, return all possible combinations of k numbers chosen from the range [1, n]. You may return the answer in any order.',
+    language: 'python',
+    solution: `class Solution:
+    def combine(self, n: int, k: int) -> List[List[int]]:
+        result = []
+
+        def backtrack(start, current):
+            if len(current) == k:
+                result.append(current[:])
+                return
+            for i in range(start, n + 1):
+                current.append(i)
+                backtrack(i + 1, current)
+                current.pop()
+
+        backtrack(1, [])
+        return result`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Uber']
+},
     
     ]
   },
