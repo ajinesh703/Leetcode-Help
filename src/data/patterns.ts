@@ -11905,6 +11905,35 @@ export const patterns: Pattern[] = [
         return result`,
     companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Adobe']
 },
+{
+    id: 'bt-75',
+    title: 'Split a String Into the Max Number of Unique Substrings',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/split-a-string-into-the-max-number-of-unique-substrings/',
+    description: 'Given a string s, return the maximum number of unique substrings that the given string can be split into. You can split string s into any list of non-empty substrings, where the concatenation of the substrings forms the original string, and all substrings must be unique.',
+    language: 'python',
+    solution: `class Solution:
+    def maxUniqueSplit(self, s: str) -> int:
+        seen = set()
+        best = 0
+
+        def backtrack(start):
+            nonlocal best
+            if start == len(s):
+                best = max(best, len(seen))
+                return
+            for end in range(start + 1, len(s) + 1):
+                piece = s[start:end]
+                if piece in seen:
+                    continue
+                seen.add(piece)
+                backtrack(end)
+                seen.remove(piece)
+
+        backtrack(0)
+        return best`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
+},
     
     ]
   },
