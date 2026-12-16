@@ -11855,6 +11855,31 @@ export const patterns: Pattern[] = [
         return backtrack(0)`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Bloomberg']
 },
+{
+    id: 'bt-73',
+    title: 'All Paths From Source to Target',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/all-paths-from-source-to-target/',
+    description: 'Given a directed acyclic graph of n nodes labeled from 0 to n - 1, find all possible paths from node 0 to node n - 1 and return them in any order. graph[i] is a list of all nodes you can visit from node i.',
+    language: 'python',
+    solution: `class Solution:
+    def allPathsSourceTarget(self, graph: List[List[int]]) -> List[List[int]]:
+        result = []
+        target = len(graph) - 1
+
+        def backtrack(node, path):
+            if node == target:
+                result.append(path[:])
+                return
+            for nxt in graph[node]:
+                path.append(nxt)
+                backtrack(nxt, path)
+                path.pop()
+
+        backtrack(0, [0])
+        return result`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Bloomberg']
+},
     
     ]
   },
