@@ -11906,6 +11906,110 @@ export const patterns: Pattern[] = [
         return result`,
     companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Adobe']
 },
+{
+    id: 'bt-75',
+    title: 'Split a String Into the Max Number of Unique Substrings',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/split-a-string-into-the-max-number-of-unique-substrings/',
+    description: 'Given a string s, return the maximum number of unique substrings that the given string can be split into. You can split string s into any list of non-empty substrings, where the concatenation of the substrings forms the original string, and all substrings must be unique.',
+    language: 'python',
+    solution: `class Solution:
+    def maxUniqueSplit(self, s: str) -> int:
+        seen = set()
+        best = 0
+
+        def backtrack(start):
+            nonlocal best
+            if start == len(s):
+                best = max(best, len(seen))
+                return
+            for end in range(start + 1, len(s) + 1):
+                piece = s[start:end]
+                if piece in seen:
+                    continue
+                seen.add(piece)
+                backtrack(end)
+                seen.remove(piece)
+
+        backtrack(0)
+        return best`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
+},
+{
+    id: 'bt-76',
+    title: 'Maximum Number of Achievable Transfer Requests',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/maximum-number-of-achievable-transfer-requests/',
+    description: 'There are n buildings numbered from 0 to n - 1. Each request is [from, to], an employee moving from one building to another. Return the maximum number of achievable requests such that the net change in employees is zero for every building.',
+    language: 'python',
+    solution: `class Solution:
+    def maximumRequests(self, n: int, requests: List[List[int]]) -> int:
+        balance = [0] * n
+        best = 0
+
+        def backtrack(i, taken):
+            nonlocal best
+            if i == len(requests):
+                if all(b == 0 for b in balance):
+                    best = max(best, taken)
+                return
+            src, dst = requests[i]
+            balance[src] -= 1
+            balance[dst] += 1
+            backtrack(i + 1, taken + 1)
+            balance[src] += 1
+            balance[dst] -= 1
+            backtrack(i + 1, taken)
+
+        backtrack(0, 0)
+        return best`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Bloomberg', 'Airbnb']
+},
+{
+    id: 'bt-77',
+    title: 'Count Sorted Vowel Strings',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/count-sorted-vowel-strings/',
+    description: 'Given an integer n, return the number of strings of length n that consist only of vowels (a, e, i, o, u) and are lexicographically sorted. A string s is lexicographically sorted if s[i] is the same as or comes before s[i+1] in the alphabet.',
+    language: 'python',
+    solution: `class Solution:
+    def countVowelStrings(self, n: int) -> int:
+        def backtrack(remaining, start):
+            if remaining == 0:
+                return 1
+            total = 0
+            for v in range(start, 5):
+                total += backtrack(remaining - 1, v)
+            return total
+
+        return backtrack(n, 0)`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Samsung']
+},
+{
+    id: 'bt-78',
+    title: 'The Number of Beautiful Subsets',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/the-number-of-beautiful-subsets/',
+    description: 'Given an array nums of positive integers and a positive integer k, return the number of non-empty beautiful subsets of nums. A subset is beautiful if it does not contain two integers with an absolute difference equal to k.',
+    language: 'python',
+    solution: `class Solution:
+    def beautifulSubsets(self, nums: List[int], k: int) -> int:
+        from collections import defaultdict
+        count = defaultdict(int)
+
+        def backtrack(i):
+            if i == len(nums):
+                return 1
+            total = backtrack(i + 1)
+            if count[nums[i] - k] == 0 and count[nums[i] + k] == 0:
+                count[nums[i]] += 1
+                total += backtrack(i + 1)
+                count[nums[i]] -= 1
+            return total
+
+        return backtrack(0) - 1`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Adobe']
+},
     
     ]
   },
