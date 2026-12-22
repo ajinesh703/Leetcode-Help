@@ -12009,6 +12009,37 @@ export const patterns: Pattern[] = [
         return backtrack(0) - 1`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Adobe']
 },
+{
+    id: 'bt-79',
+    title: '24 Game',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/24-game/',
+    description: 'You are given an integer array cards of length 4. You have four cards, each containing a number in the range [1, 9]. You should arrange the numbers on these cards in a mathematical expression using the operators +, -, *, / and the parentheses to get the value 24. Return true if you can get such an expression.',
+    language: 'python',
+    solution: `class Solution:
+    def judgePoint24(self, cards: List[int]) -> bool:
+        EPS = 1e-6
+
+        def solve(nums):
+            if len(nums) == 1:
+                return abs(nums[0] - 24) < EPS
+            for i in range(len(nums)):
+                for j in range(i + 1, len(nums)):
+                    rest = [nums[k] for k in range(len(nums)) if k != i and k != j]
+                    a, b = nums[i], nums[j]
+                    candidates = [a + b, a - b, b - a, a * b]
+                    if abs(b) > EPS:
+                        candidates.append(a / b)
+                    if abs(a) > EPS:
+                        candidates.append(b / a)
+                    for c in candidates:
+                        if solve(rest + [c]):
+                            return True
+            return False
+
+        return solve([float(c) for c in cards])`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Airbnb']
+},
     
     ]
   },
