@@ -11984,6 +11984,31 @@ export const patterns: Pattern[] = [
         return backtrack(n, 0)`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Samsung']
 },
+{
+    id: 'bt-78',
+    title: 'The Number of Beautiful Subsets',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/the-number-of-beautiful-subsets/',
+    description: 'Given an array nums of positive integers and a positive integer k, return the number of non-empty beautiful subsets of nums. A subset is beautiful if it does not contain two integers with an absolute difference equal to k.',
+    language: 'python',
+    solution: `class Solution:
+    def beautifulSubsets(self, nums: List[int], k: int) -> int:
+        from collections import defaultdict
+        count = defaultdict(int)
+
+        def backtrack(i):
+            if i == len(nums):
+                return 1
+            total = backtrack(i + 1)
+            if count[nums[i] - k] == 0 and count[nums[i] + k] == 0:
+                count[nums[i]] += 1
+                total += backtrack(i + 1)
+                count[nums[i]] -= 1
+            return total
+
+        return backtrack(0) - 1`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Adobe']
+},
     
     ]
   },
