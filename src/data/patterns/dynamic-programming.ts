@@ -1,0 +1,382 @@
+import type { Pattern } from '../../types';
+
+export const dynamicProgrammingPattern: Pattern = {
+    id: 'dynamic-programming',
+    name: 'Dynamic Programming',
+    icon: '📊',
+    description: 'Break down problems into overlapping sub-problems and store their solutions to avoid redundant computation.',
+    color: '#FF8C42',
+    problems: [
+      {
+        id: 'dp-1',
+        title: 'Climbing Stairs',
+        difficulty: 'Easy',
+        leetcodeUrl: 'https://leetcode.com/problems/climbing-stairs/',
+        description: 'You are climbing a staircase. It takes n steps to reach the top. Each time you can either climb 1 or 2 steps.',
+        language: 'python',
+        solution: `class Solution:
+    def climbStairs(self, n: int) -> int:
+        if n <= 2:
+            return n
+        a, b = 1, 2
+        for _ in range(3, n + 1):
+            a, b = b, a + b
+        return b`
+      },
+      {
+        id: 'dp-2',
+        title: 'House Robber',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/house-robber/',
+        description: 'Given an integer array nums representing money at each house, return the maximum amount you can rob without robbing two adjacent houses.',
+        language: 'python',
+        solution: `class Solution:
+    def rob(self, nums: List[int]) -> int:
+        if not nums:
+            return 0
+        if len(nums) == 1:
+            return nums[0]
+        prev2, prev1 = 0, 0
+        for num in nums:
+            current = max(prev1, prev2 + num)
+            prev2 = prev1
+            prev1 = current
+        return prev1`
+      },
+      {
+        id: 'dp-3',
+        title: 'Longest Increasing Subsequence',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/longest-increasing-subsequence/',
+        description: 'Given an integer array nums, return the length of the longest strictly increasing subsequence.',
+        language: 'python',
+        solution: `class Solution:
+    def lengthOfLIS(self, nums: List[int]) -> int:
+        from bisect import bisect_left
+        tails = []
+        for num in nums:
+            pos = bisect_left(tails, num)
+            if pos == len(tails):
+                tails.append(num)
+            else:
+                tails[pos] = num
+        return len(tails)`
+      },
+      {
+        id: 'dp-4',
+        title: 'Coin Change',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/coin-change/',
+        description: 'Given an array of coins and an amount, return the fewest number of coins needed to make up that amount. Return -1 if not possible.',
+        language: 'python',
+        solution: `class Solution:
+    def coinChange(self, coins: List[int], amount: int) -> int:
+        dp = [float('inf')] * (amount + 1)
+        dp[0] = 0
+        for coin in coins:
+            for x in range(coin, amount + 1):
+                dp[x] = min(dp[x], dp[x - coin] + 1)
+        return dp[amount] if dp[amount] != float('inf') else -1`
+      },
+      {
+        id: 'dp-5',
+        title: 'Unique Paths',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/unique-paths/',
+        description: 'A robot is on an m x n grid at the top-left corner. It can only move right or down. Count the number of unique paths to reach the bottom-right corner.',
+        language: 'python',
+        solution: `class Solution:
+    def uniquePaths(self, m: int, n: int) -> int:
+        dp = [1] * n
+        for i in range(1, m):
+            for j in range(1, n):
+                dp[j] += dp[j - 1]
+        return dp[n - 1]`
+      },
+      {
+        id: 'dp-6',
+        title: 'Jump Game',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/jump-game/',
+        description: 'Given an integer array nums where each element represents your max jump length at that position, return true if you can reach the last index.',
+        language: 'python',
+        solution: `class Solution:
+    def canJump(self, nums: List[int]) -> bool:
+        max_reach = 0
+        for i, num in enumerate(nums):
+            if i > max_reach:
+                return False
+            max_reach = max(max_reach, i + num)
+        return True`
+      },
+      {
+        id: 'dp-7',
+        title: 'Longest Common Subsequence',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/longest-common-subsequence/',
+        description: 'Given two strings text1 and text2, return the length of their longest common subsequence. Return 0 if there is none.',
+        language: 'python',
+        solution: `class Solution:
+    def longestCommonSubsequence(self, text1: str, text2: str) -> int:
+        m, n = len(text1), len(text2)
+        dp = [[0] * (n + 1) for _ in range(m + 1)]
+        for i in range(1, m + 1):
+            for j in range(1, n + 1):
+                if text1[i - 1] == text2[j - 1]:
+                    dp[i][j] = dp[i - 1][j - 1] + 1
+                else:
+                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+        return dp[m][n]`
+      },
+      {
+        id: 'dp-8',
+        title: 'Word Break',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/word-break/',
+        description: 'Given a string s and a dictionary wordDict, return true if s can be segmented into a space-separated sequence of dictionary words.',
+        language: 'python',
+        solution: `class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        word_set = set(wordDict)
+        dp = [False] * (len(s) + 1)
+        dp[0] = True
+        for i in range(1, len(s) + 1):
+            for j in range(i):
+                if dp[j] and s[j:i] in word_set:
+                    dp[i] = True
+                    break
+        return dp[len(s)]`
+      },
+      {
+        id: 'dp-9',
+        title: '0/1 Knapsack (Partition Equal Subset Sum)',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/partition-equal-subset-sum/',
+        description: 'Given an integer array nums, return true if you can partition it into two subsets such that the sum of elements in both subsets is equal.',
+        language: 'python',
+        solution: `class Solution:
+    def canPartition(self, nums: List[int]) -> bool:
+        total = sum(nums)
+        if total % 2 != 0:
+            return False
+        target = total // 2
+        dp = {0}
+        for num in nums:
+            dp = {s + num for s in dp} | dp
+        return target in dp`
+      },
+      {
+        id: 'dp-10',
+        title: 'Edit Distance',
+        difficulty: 'Hard',
+        leetcodeUrl: 'https://leetcode.com/problems/edit-distance/',
+        description: 'Given two strings word1 and word2, return the minimum number of operations (insert, delete, replace) required to convert word1 to word2.',
+        language: 'python',
+        solution: `class Solution:
+    def minDistance(self, word1: str, word2: str) -> int:
+        m, n = len(word1), len(word2)
+        dp = list(range(n + 1))
+        for i in range(1, m + 1):
+            prev = dp[0]
+            dp[0] = i
+            for j in range(1, n + 1):
+                temp = dp[j]
+                if word1[i - 1] == word2[j - 1]:
+                    dp[j] = prev
+                else:
+                    dp[j] = 1 + min(prev, dp[j], dp[j - 1])
+                prev = temp
+        return dp[n]`
+      },
+      {
+        id: 'dp-11',
+        title: 'Maximum Product Subarray',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/maximum-product-subarray/',
+        description: 'Given an integer array nums, find a subarray that has the largest product and return the product.',
+        language: 'python',
+        solution: `class Solution:
+    def maxProduct(self, nums: List[int]) -> int:
+        res = max(nums)
+        curMin, curMax = 1, 1
+        for n in nums:
+            if n == 0:
+                curMin, curMax = 1, 1
+                continue
+            tmp = curMax * n
+            curMax = max(n * curMax, n * curMin, n)
+            curMin = min(tmp, n * curMin, n)
+            res = max(res, curMax)
+        return res`
+      },
+      {
+        id: 'dp-12',
+        title: 'Decode Ways',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/decode-ways/',
+        description: 'Given a string s containing only digits, return the number of ways to decode it where A=1, B=2, ..., Z=26.',
+        language: 'python',
+        solution: `class Solution:
+    def numDecodings(self, s: str) -> int:
+        if not s or s[0] == '0':
+            return 0
+        n = len(s)
+        dp = [0] * (n + 1)
+        dp[0], dp[1] = 1, 1
+        for i in range(2, n + 1):
+            if s[i - 1] != '0':
+                dp[i] += dp[i - 1]
+            two_digit = int(s[i - 2:i])
+            if 10 <= two_digit <= 26:
+                dp[i] += dp[i - 2]
+        return dp[n]`
+      },
+      {
+        id: 'dp-13',
+        title: 'Palindromic Substrings',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/palindromic-substrings/',
+        description: 'Given a string s, return the number of palindromic substrings in it. A string is a palindrome when it reads the same backward as forward.',
+        language: 'python',
+        solution: `class Solution:
+    def countSubstrings(self, s: str) -> int:
+        count = 0
+        for i in range(len(s)):
+            for odd in [True, False]:
+                l, r = i, i if odd else i + 1
+                while l >= 0 and r < len(s) and s[l] == s[r]:
+                    count += 1
+                    l -= 1
+                    r += 1
+        return count`
+      },
+      {
+        id: 'dp-14',
+        title: 'Longest Palindromic Substring',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/longest-palindromic-substring/',
+        description: 'Given a string s, return the longest palindromic substring in s.',
+        language: 'python',
+        solution: `class Solution:
+    def longestPalindrome(self, s: str) -> str:
+        res, resLen = "", 0
+        for i in range(len(s)):
+            for l, r in [(i, i), (i, i + 1)]:
+                while l >= 0 and r < len(s) and s[l] == s[r]:
+                    if (r - l + 1) > resLen:
+                        res = s[l:r + 1]
+                        resLen = r - l + 1
+                    l -= 1
+                    r += 1
+        return res`
+      },
+      {
+        id: 'dp-15',
+        title: 'Triangle Minimum Path Sum',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/triangle/',
+        description: 'Given a triangle array, return the minimum path sum from top to bottom. At each step you may move to an adjacent number in the row below.',
+        language: 'python',
+        solution: `class Solution:
+    def minimumTotal(self, triangle: List[List[int]]) -> int:
+        dp = triangle[-1][:]
+        for row in range(len(triangle) - 2, -1, -1):
+            for col in range(len(triangle[row])):
+                dp[col] = triangle[row][col] + min(dp[col], dp[col + 1])
+        return dp[0]`
+      },
+      {
+        id: 'dp-16',
+        title: 'Best Time to Buy and Sell Stock with Cooldown',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/',
+        description: 'Given stock prices, find the maximum profit with a cooldown of 1 day after selling before you can buy again.',
+        language: 'python',
+        solution: `class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        hold, sold, rest = -prices[0], 0, 0
+        for price in prices[1:]:
+            prev_sold = sold
+            sold = hold + price
+            hold = max(hold, rest - price)
+            rest = max(rest, prev_sold)
+        return max(sold, rest)`
+      },
+      {
+        id: 'dp-17',
+        title: 'Minimum Cost Climbing Stairs',
+        difficulty: 'Easy',
+        leetcodeUrl: 'https://leetcode.com/problems/min-cost-climbing-stairs/',
+        description: 'Given an array cost where cost[i] is the cost of the ith step, return the minimum cost to reach the top of the floor.',
+        language: 'python',
+        solution: `class Solution:
+    def minCostClimbingStairs(self, cost: List[int]) -> int:
+        for i in range(2, len(cost)):
+            cost[i] += min(cost[i - 1], cost[i - 2])
+        return min(cost[-1], cost[-2])`
+      },
+      {
+        id: 'dp-18',
+        title: 'Integer Break',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/integer-break/',
+        description: 'Given an integer n, break it into the sum of k positive integers (k >= 2) and maximize the product of those integers.',
+        language: 'python',
+        solution: `class Solution:
+    def integerBreak(self, n: int) -> int:
+        dp = [0] * (n + 1)
+        dp[1] = 1
+        for i in range(2, n + 1):
+            for j in range(1, i):
+                dp[i] = max(dp[i], j * (i - j), j * dp[i - j])
+        return dp[n]`
+      },
+      {
+        id: 'dp-19',
+        title: 'Burst Balloons',
+        difficulty: 'Hard',
+        leetcodeUrl: 'https://leetcode.com/problems/burst-balloons/',
+        description: 'Given n balloons with values, burst them to maximize coins collected. Bursting balloon i gives nums[i-1]*nums[i]*nums[i+1] coins.',
+        language: 'python',
+        solution: `class Solution:
+    def maxCoins(self, nums: List[int]) -> int:
+        nums = [1] + nums + [1]
+        n = len(nums)
+        dp = [[0] * n for _ in range(n)]
+        for length in range(2, n):
+            for left in range(0, n - length):
+                right = left + length
+                for k in range(left + 1, right):
+                    dp[left][right] = max(
+                        dp[left][right],
+                        nums[left] * nums[k] * nums[right] + dp[left][k] + dp[k][right]
+                    )
+        return dp[0][n - 1]`
+      },
+      {
+        id: 'dp-20',
+        title: 'Regular Expression Matching',
+        difficulty: 'Hard',
+        leetcodeUrl: 'https://leetcode.com/problems/regular-expression-matching/',
+        description: 'Given an input string s and a pattern p, implement regular expression matching with support for . (any char) and * (zero or more of preceding).',
+        language: 'python',
+        solution: `class Solution:
+    def isMatch(self, s: str, p: str) -> bool:
+        m, n = len(s), len(p)
+        dp = [[False] * (n + 1) for _ in range(m + 1)]
+        dp[0][0] = True
+        for j in range(1, n + 1):
+            if p[j - 1] == '*':
+                dp[0][j] = dp[0][j - 2]
+        for i in range(1, m + 1):
+            for j in range(1, n + 1):
+                if p[j - 1] == '*':
+                    dp[i][j] = dp[i][j - 2]
+                    if p[j - 2] == '.' or p[j - 2] == s[i - 1]:
+                        dp[i][j] |= dp[i - 1][j]
+                elif p[j - 1] == '.' or p[j - 1] == s[i - 1]:
+                    dp[i][j] = dp[i - 1][j - 1]
+        return dp[m][n]`
+      },
+    ]
+};

@@ -1,0 +1,792 @@
+import type { Topic } from '../../types';
+
+export const hashMapTopic: Topic = {
+    id: 'hash-map',
+    name: 'Hash Map',
+    icon: '🗺️',
+    description: 'Problems utilizing hash maps for O(1) lookups, frequency counting, and caching.',
+    color: '#A8E6CF',
+    problems: [
+      {
+        id: 'hm-1',
+        title: 'Two Sum',
+        difficulty: 'Easy',
+        leetcodeUrl: 'https://leetcode.com/problems/two-sum/',
+        description: 'Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.',
+        language: 'python',
+        solution: `class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        hashmap = {}
+        for i, num in enumerate(nums):
+            complement = target - num
+            if complement in hashmap:
+                return [hashmap[complement], i]
+            hashmap[num] = i`
+      },
+      {
+        id: 'hm-2',
+        title: 'LRU Cache',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/lru-cache/',
+        description: 'Design a data structure that follows the constraints of a Least Recently Used (LRU) cache.',
+        language: 'python',
+        solution: `class LRUCache:
+    def __init__(self, capacity: int):
+        from collections import OrderedDict
+        self.cache = OrderedDict()
+        self.capacity = capacity
+    
+    def get(self, key: int) -> int:
+        if key not in self.cache:
+            return -1
+        self.cache.move_to_end(key)
+        return self.cache[key]
+    
+    def put(self, key: int, value: int) -> None:
+        if key in self.cache:
+            self.cache.move_to_end(key)
+        self.cache[key] = value
+        if len(self.cache) > self.capacity:
+            self.cache.popitem(last=False)`
+      },
+      {
+        id: 'hm-3',
+        title: 'Top K Frequent Elements',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/top-k-frequent-elements/',
+        description: 'Given an integer array nums and an integer k, return the k most frequent elements.',
+        language: 'python',
+        solution: `class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        from collections import Counter
+        count = Counter(nums)
+        return [x for x, _ in count.most_common(k)]`
+      },
+      {
+  id: 'hm-4',
+  title: 'Valid Parentheses',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/valid-parentheses/',
+  description: 'Given a string s containing just the characters "(", ")", "{", "}", "[" and "]", determine if the input string is valid.',
+  language: 'python',
+  solution: `class Solution:
+    def isValid(self, s: str) -> bool:
+        stack = []
+        mapping = {')': '(', '}': '{', ']': '['}
+        for char in s:
+            if char in mapping:
+                top = stack.pop() if stack else '#'
+                if mapping[char] != top:
+                    return False
+            else:
+                stack.append(char)
+        return not stack`
+},
+{
+  id: 'hm-5',
+  title: 'Best Time to Buy and Sell Stock',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/best-time-to-buy-and-sell-stock/',
+  description: 'Given an array prices where prices[i] is the price of a stock on the ith day, return the maximum profit you can achieve.',
+  language: 'python',
+  solution: `class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        min_price = float('inf')
+        max_profit = 0
+        for price in prices:
+            if price < min_price:
+                min_price = price
+            elif price - min_price > max_profit:
+                max_profit = price - min_price
+        return max_profit`
+},
+{
+  id: 'hm-6',
+  title: 'Maximum Subarray',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/maximum-subarray/',
+  description: 'Given an integer array nums, find the subarray with the largest sum, and return its sum.',
+  language: 'python',
+  solution: `class Solution:
+    def maxSubArray(self, nums: List[int]) -> int:
+        max_sum = nums[0]
+        curr_sum = nums[0]
+        for num in nums[1:]:
+            curr_sum = max(num, curr_sum + num)
+            max_sum = max(max_sum, curr_sum)
+        return max_sum`
+},
+{
+  id: 'hm-7',
+  title: 'Climbing Stairs',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/climbing-stairs/',
+  description: 'You are climbing a staircase. It takes n steps to reach the top. Each time you can climb 1 or 2 steps. In how many distinct ways can you climb to the top?',
+  language: 'python',
+  solution: `class Solution:
+    def climbStairs(self, n: int) -> int:
+        if n <= 2:
+            return n
+        a, b = 1, 2
+        for _ in range(3, n + 1):
+            a, b = b, a + b
+        return b`
+},
+{
+  id: 'hm-8',
+  title: 'Product of Array Except Self',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/product-of-array-except-self/',
+  description: 'Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i].',
+  language: 'python',
+  solution: `class Solution:
+    def productExceptSelf(self, nums: List[int]) -> List[int]:
+        n = len(nums)
+        result = [1] * n
+        prefix = 1
+        for i in range(n):
+            result[i] = prefix
+            prefix *= nums[i]
+        suffix = 1
+        for i in range(n - 1, -1, -1):
+            result[i] *= suffix
+            suffix *= nums[i]
+        return result`
+},
+{
+  id: 'hm-9',
+  title: 'Merge Two Sorted Lists',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/merge-two-sorted-lists/',
+  description: 'Merge two sorted linked lists and return it as a sorted list. The list should be made by splicing together the nodes of the first two lists.',
+  language: 'python',
+  solution: `class Solution:
+    def mergeTwoLists(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
+        dummy = ListNode(0)
+        curr = dummy
+        while l1 and l2:
+            if l1.val <= l2.val:
+                curr.next = l1
+                l1 = l1.next
+            else:
+                curr.next = l2
+                l2 = l2.next
+            curr = curr.next
+        curr.next = l1 if l1 else l2
+        return dummy.next`
+},
+{
+  id: 'hm-10',
+  title: 'Number of Islands',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/number-of-islands/',
+  description: 'Given an m x n 2D binary grid which represents a map of "1"s (land) and "0"s (water), return the number of islands.',
+  language: 'python',
+  solution: `class Solution:
+    def numIslands(self, grid: List[List[str]]) -> int:
+        if not grid:
+            return 0
+        count = 0
+        def dfs(i, j):
+            if i < 0 or i >= len(grid) or j < 0 or j >= len(grid[0]) or grid[i][j] != '1':
+                return
+            grid[i][j] = '0'
+            dfs(i+1, j); dfs(i-1, j)
+            dfs(i, j+1); dfs(i, j-1)
+        for i in range(len(grid)):
+            for j in range(len(grid[0])):
+                if grid[i][j] == '1':
+                    dfs(i, j)
+                    count += 1
+        return count`
+},
+{
+  id: 'hm-11',
+  title: 'Binary Search',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/binary-search/',
+  description: 'Given an array of integers nums which is sorted in ascending order, and an integer target, write a function to search target in nums. Return the index if found, else return -1.',
+  language: 'python',
+  solution: `class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        left, right = 0, len(nums) - 1
+        while left <= right:
+            mid = (left + right) // 2
+            if nums[mid] == target:
+                return mid
+            elif nums[mid] < target:
+                left = mid + 1
+            else:
+                right = mid - 1
+        return -1`
+},
+{
+  id: 'hm-12',
+  title: 'Reverse Linked List',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/reverse-linked-list/',
+  description: 'Given the head of a singly linked list, reverse the list, and return the reversed list.',
+  language: 'python',
+  solution: `class Solution:
+    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        prev = None
+        curr = head
+        while curr:
+            next_node = curr.next
+            curr.next = prev
+            prev = curr
+            curr = next_node
+        return prev`
+},
+{
+  id: 'hm-13',
+  title: 'Longest Substring Without Repeating Characters',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/longest-substring-without-repeating-characters/',
+  description: 'Given a string s, find the length of the longest substring without repeating characters.',
+  language: 'python',
+  solution: `class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        char_set = set()
+        left = 0
+        max_len = 0
+        for right in range(len(s)):
+            while s[right] in char_set:
+                char_set.remove(s[left])
+                left += 1
+            char_set.add(s[right])
+            max_len = max(max_len, right - left + 1)
+        return max_len`
+},
+{
+  id: 'hm-14',
+  title: '3Sum',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/3sum/',
+  description: 'Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, j != k, and nums[i] + nums[j] + nums[k] == 0.',
+  language: 'python',
+  solution: `class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+        nums.sort()
+        result = []
+        for i in range(len(nums) - 2):
+            if i > 0 and nums[i] == nums[i - 1]:
+                continue
+            left, right = i + 1, len(nums) - 1
+            while left < right:
+                total = nums[i] + nums[left] + nums[right]
+                if total == 0:
+                    result.append([nums[i], nums[left], nums[right]])
+                    while left < right and nums[left] == nums[left + 1]:
+                        left += 1
+                    while left < right and nums[right] == nums[right - 1]:
+                        right -= 1
+                    left += 1
+                    right -= 1
+                elif total < 0:
+                    left += 1
+                else:
+                    right -= 1
+        return result`
+},
+{
+  id: 'hm-15',
+  title: 'Word Search',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/word-search/',
+  description: 'Given an m x n grid of characters board and a string word, return true if word exists in the grid. The word can be constructed from letters of sequentially adjacent cells.',
+  language: 'python',
+  solution: `class Solution:
+    def exist(self, board: List[List[str]], word: str) -> bool:
+        rows, cols = len(board), len(board[0])
+        def dfs(r, c, idx):
+            if idx == len(word):
+                return True
+            if r < 0 or r >= rows or c < 0 or c >= cols or board[r][c] != word[idx]:
+                return False
+            temp = board[r][c]
+            board[r][c] = '#'
+            found = (dfs(r+1, c, idx+1) or dfs(r-1, c, idx+1) or
+                     dfs(r, c+1, idx+1) or dfs(r, c-1, idx+1))
+            board[r][c] = temp
+            return found
+        for r in range(rows):
+            for c in range(cols):
+                if dfs(r, c, 0):
+                    return True
+        return False`
+},
+{
+  id: 'hm-16',
+  title: 'Coin Change',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/coin-change/',
+  description: 'Given an array of coins and a total amount, return the fewest number of coins needed to make up that amount. Return -1 if it cannot be achieved.',
+  language: 'python',
+  solution: `class Solution:
+    def coinChange(self, coins: List[int], amount: int) -> int:
+        dp = [float('inf')] * (amount + 1)
+        dp[0] = 0
+        for coin in coins:
+            for i in range(coin, amount + 1):
+                dp[i] = min(dp[i], dp[i - coin] + 1)
+        return dp[amount] if dp[amount] != float('inf') else -1`
+},
+{
+  id: 'hm-17',
+  title: 'Rotate Image',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/rotate-image/',
+  description: 'Given an n x n 2D matrix representing an image, rotate the image by 90 degrees clockwise in-place.',
+  language: 'python',
+  solution: `class Solution:
+    def rotate(self, matrix: List[List[int]]) -> None:
+        n = len(matrix)
+        # Transpose the matrix
+        for i in range(n):
+            for j in range(i + 1, n):
+                matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
+        # Reverse each row
+        for i in range(n):
+            matrix[i].reverse()`
+},
+{
+  id: 'hm-18',
+  title: 'Lowest Common Ancestor of a Binary Search Tree',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/',
+  description: 'Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes p and q in the BST.',
+  language: 'python',
+  solution: `class Solution:
+    def lowestCommonAncestor(self, root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode:
+        while root:
+            if p.val < root.val and q.val < root.val:
+                root = root.left
+            elif p.val > root.val and q.val > root.val:
+                root = root.right
+            else:
+                return root`
+},
+{
+  id: 'hm-19',
+  title: 'Find Minimum in Rotated Sorted Array',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/',
+  description: 'Given the sorted rotated array nums of unique elements, return the minimum element of this array.',
+  language: 'python',
+  solution: `class Solution:
+    def findMin(self, nums: List[int]) -> int:
+        left, right = 0, len(nums) - 1
+        while left < right:
+            mid = (left + right) // 2
+            if nums[mid] > nums[right]:
+                left = mid + 1
+            else:
+                right = mid
+        return nums[left]`
+},
+{
+  id: 'hm-20',
+  title: 'Container With Most Water',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/container-with-most-water/',
+  description: 'Given n non-negative integers where each represents a point at coordinate (i, ai), find two lines that together with the x-axis forms a container that holds the most water.',
+  language: 'python',
+  solution: `class Solution:
+    def maxArea(self, height: List[int]) -> int:
+        left, right = 0, len(height) - 1
+        max_water = 0
+        while left < right:
+            water = min(height[left], height[right]) * (right - left)
+            max_water = max(max_water, water)
+            if height[left] < height[right]:
+                left += 1
+            else:
+                right -= 1
+        return max_water`
+},
+{
+  id: 'hm-21',
+  title: 'Subsets',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/subsets/',
+  description: 'Given an integer array nums of unique elements, return all possible subsets (the power set).',
+  language: 'python',
+  solution: `class Solution:
+    def subsets(self, nums: List[int]) -> List[List[int]]:
+        result = []
+        def backtrack(start, current):
+            result.append(current[:])
+            for i in range(start, len(nums)):
+                current.append(nums[i])
+                backtrack(i + 1, current)
+                current.pop()
+        backtrack(0, [])
+        return result`
+},
+{
+  id: 'hm-22',
+  title: 'Linked List Cycle',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/linked-list-cycle/',
+  description: 'Given head of a linked list, determine if the linked list has a cycle in it using Floyd\'s cycle detection algorithm.',
+  language: 'python',
+  solution: `class Solution:
+    def hasCycle(self, head: Optional[ListNode]) -> bool:
+        slow, fast = head, head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+            if slow == fast:
+                return True
+        return False`
+},
+{
+  id: 'hm-23',
+  title: 'Jump Game',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/jump-game/',
+  description: 'Given an integer array nums where each element represents max jump length at that position, return true if you can reach the last index.',
+  language: 'python',
+  solution: `class Solution:
+    def canJump(self, nums: List[int]) -> bool:
+        max_reach = 0
+        for i, jump in enumerate(nums):
+            if i > max_reach:
+                return False
+            max_reach = max(max_reach, i + jump)
+        return True`
+},
+{
+  id: 'hm-24',
+  title: 'Daily Temperatures',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/daily-temperatures/',
+  description: 'Given an array of integers temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature.',
+  language: 'python',
+  solution: `class Solution:
+    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
+        result = [0] * len(temperatures)
+        stack = []
+        for i, temp in enumerate(temperatures):
+            while stack and temp > temperatures[stack[-1]]:
+                idx = stack.pop()
+                result[idx] = i - idx
+            stack.append(i)
+        return result`
+},
+{
+  id: 'hm-25',
+  title: 'Longest Common Subsequence',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/longest-common-subsequence/',
+  description: 'Given two strings text1 and text2, return the length of their longest common subsequence. If there is no common subsequence, return 0.',
+  language: 'python',
+  solution: `class Solution:
+    def longestCommonSubsequence(self, text1: str, text2: str) -> int:
+        m, n = len(text1), len(text2)
+        dp = [[0] * (n + 1) for _ in range(m + 1)]
+        for i in range(1, m + 1):
+            for j in range(1, n + 1):
+                if text1[i - 1] == text2[j - 1]:
+                    dp[i][j] = dp[i - 1][j - 1] + 1
+                else:
+                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+        return dp[m][n]`
+},
+{
+  id: 'hm-26',
+  title: 'Course Schedule',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/course-schedule/',
+  description: 'Given numCourses and prerequisites array, return true if you can finish all courses. This is essentially cycle detection in a directed graph.',
+  language: 'python',
+  solution: `class Solution:
+    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
+        graph = [[] for _ in range(numCourses)]
+        for a, b in prerequisites:
+            graph[b].append(a)
+        # 0=unvisited, 1=visiting, 2=visited
+        state = [0] * numCourses
+        def dfs(node):
+            if state[node] == 1:
+                return False
+            if state[node] == 2:
+                return True
+            state[node] = 1
+            for neighbor in graph[node]:
+                if not dfs(neighbor):
+                    return False
+            state[node] = 2
+            return True
+        for i in range(numCourses):
+            if not dfs(i):
+                return False
+        return True`
+},
+{
+  id: 'hm-27',
+  title: 'House Robber',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/house-robber/',
+  description: 'Given an integer array nums representing the amount of money of each house, return the maximum amount you can rob without alerting the police (no two adjacent houses).',
+  language: 'python',
+  solution: `class Solution:
+    def rob(self, nums: List[int]) -> int:
+        if len(nums) == 1:
+            return nums[0]
+        prev2, prev1 = 0, 0
+        for num in nums:
+            curr = max(prev1, prev2 + num)
+            prev2 = prev1
+            prev1 = curr
+        return prev1`
+},
+{
+  id: 'hm-28',
+  title: 'Spiral Matrix',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/spiral-matrix/',
+  description: 'Given an m x n matrix, return all elements of the matrix in spiral order.',
+  language: 'python',
+  solution: `class Solution:
+    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:
+        result = []
+        top, bottom, left, right = 0, len(matrix)-1, 0, len(matrix[0])-1
+        while top <= bottom and left <= right:
+            for i in range(left, right + 1):
+                result.append(matrix[top][i])
+            top += 1
+            for i in range(top, bottom + 1):
+                result.append(matrix[i][right])
+            right -= 1
+            if top <= bottom:
+                for i in range(right, left - 1, -1):
+                    result.append(matrix[bottom][i])
+                bottom -= 1
+            if left <= right:
+                for i in range(bottom, top - 1, -1):
+                    result.append(matrix[i][left])
+                left += 1
+        return result`
+},
+{
+  id: 'hm-29',
+  title: 'Trapping Rain Water',
+  difficulty: 'Hard',
+  leetcodeUrl: 'https://leetcode.com/problems/trapping-rain-water/',
+  description: 'Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.',
+  language: 'python',
+  solution: `class Solution:
+    def trap(self, height: List[int]) -> int:
+        left, right = 0, len(height) - 1
+        left_max, right_max = 0, 0
+        water = 0
+        while left < right:
+            if height[left] < height[right]:
+                if height[left] >= left_max:
+                    left_max = height[left]
+                else:
+                    water += left_max - height[left]
+                left += 1
+            else:
+                if height[right] >= right_max:
+                    right_max = height[right]
+                else:
+                    water += right_max - height[right]
+                right -= 1
+        return water`
+},
+{
+  id: 'hm-30',
+  title: 'Serialize and Deserialize Binary Tree',
+  difficulty: 'Hard',
+  leetcodeUrl: 'https://leetcode.com/problems/serialize-and-deserialize-binary-tree/',
+  description: 'Design an algorithm to serialize and deserialize a binary tree. Serialization is converting a tree to a string, deserialization is the reverse.',
+  language: 'python',
+  solution: `class Codec:
+    def serialize(self, root: Optional[TreeNode]) -> str:
+        if not root:
+            return 'null'
+        from collections import deque
+        queue = deque([root])
+        result = []
+        while queue:
+            node = queue.popleft()
+            if node:
+                result.append(str(node.val))
+                queue.append(node.left)
+                queue.append(node.right)
+            else:
+                result.append('null')
+        return ','.join(result)
+
+    def deserialize(self, data: str) -> Optional[TreeNode]:
+        if data == 'null':
+            return None
+        from collections import deque
+        nodes = data.split(',')
+        root = TreeNode(int(nodes[0]))
+        queue = deque([root])
+        i = 1
+        while queue:
+            node = queue.popleft()
+            if nodes[i] != 'null':
+                node.left = TreeNode(int(nodes[i]))
+                queue.append(node.left)
+            i += 1
+            if nodes[i] != 'null':
+                node.right = TreeNode(int(nodes[i]))
+                queue.append(node.right)
+            i += 1
+        return root`
+},
+{
+  id: 'hm-31',
+  title: 'Median of Two Sorted Arrays',
+  difficulty: 'Hard',
+  leetcodeUrl: 'https://leetcode.com/problems/median-of-two-sorted-arrays/',
+  description: 'Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays. The overall run time complexity should be O(log (m+n)).',
+  language: 'python',
+  solution: `class Solution:
+    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
+        if len(nums1) > len(nums2):
+            nums1, nums2 = nums2, nums1
+        m, n = len(nums1), len(nums2)
+        left, right = 0, m
+        while left <= right:
+            partition1 = (left + right) // 2
+            partition2 = (m + n + 1) // 2 - partition1
+            maxLeft1 = float('-inf') if partition1 == 0 else nums1[partition1 - 1]
+            minRight1 = float('inf') if partition1 == m else nums1[partition1]
+            maxLeft2 = float('-inf') if partition2 == 0 else nums2[partition2 - 1]
+            minRight2 = float('inf') if partition2 == n else nums2[partition2]
+            if maxLeft1 <= minRight2 and maxLeft2 <= minRight1:
+                if (m + n) % 2 == 0:
+                    return (max(maxLeft1, maxLeft2) + min(minRight1, minRight2)) / 2.0
+                else:
+                    return float(max(maxLeft1, maxLeft2))
+            elif maxLeft1 > minRight2:
+                right = partition1 - 1
+            else:
+                left = partition1 + 1`
+},{
+  id: 'hm-32',
+  title: 'Palindrome Linked List',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/palindrome-linked-list/',
+  description: 'Given the head of a singly linked list, return true if it is a palindrome or false otherwise. Must solve in O(n) time and O(1) space.',
+  language: 'python',
+  solution: `class Solution:
+    def isPalindrome(self, head: Optional[ListNode]) -> bool:
+        slow, fast = head, head
+        while fast and fast.next:
+            slow = slow.next
+            fast = fast.next.next
+        prev = None
+        while slow:
+            next_node = slow.next
+            slow.next = prev
+            prev = slow
+            slow = next_node
+        left, right = head, prev
+        while right:
+            if left.val != right.val:
+                return False
+            left = left.next
+            right = right.next
+        return True`
+},
+{
+  id: 'hm-33',
+  title: 'Maximum Product Subarray',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/maximum-product-subarray/',
+  description: 'Given an integer array nums, find a subarray that has the largest product, and return the product.',
+  language: 'python',
+  solution: `class Solution:
+    def maxProduct(self, nums: List[int]) -> int:
+        max_prod = nums[0]
+        min_prod = nums[0]
+        result = nums[0]
+        for num in nums[1:]:
+            candidates = (num, max_prod * num, min_prod * num)
+            max_prod = max(candidates)
+            min_prod = min(candidates)
+            result = max(result, max_prod)
+        return result`
+},
+{
+  id: 'hm-34',
+  title: 'Generate Parentheses',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/generate-parentheses/',
+  description: 'Given n pairs of parentheses, write a function to generate all combinations of well-formed parentheses.',
+  language: 'python',
+  solution: `class Solution:
+    def generateParenthesis(self, n: int) -> List[str]:
+        result = []
+        def backtrack(current, open_count, close_count):
+            if len(current) == 2 * n:
+                result.append(current)
+                return
+            if open_count < n:
+                backtrack(current + '(', open_count + 1, close_count)
+            if close_count < open_count:
+                backtrack(current + ')', open_count, close_count + 1)
+        backtrack('', 0, 0)
+        return result`
+},
+{
+  id: 'hm-35',
+  title: 'Decode Ways',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/decode-ways/',
+  description: 'Given a string s containing only digits, return the number of ways to decode it. A → 1, B → 2, ..., Z → 26.',
+  language: 'python',
+  solution: `class Solution:
+    def numDecodings(self, s: str) -> int:
+        if not s or s[0] == '0':
+            return 0
+        n = len(s)
+        dp = [0] * (n + 1)
+        dp[0] = 1
+        dp[1] = 1
+        for i in range(2, n + 1):
+            one_digit = int(s[i - 1])
+            two_digit = int(s[i - 2:i])
+            if one_digit >= 1:
+                dp[i] += dp[i - 1]
+            if 10 <= two_digit <= 26:
+                dp[i] += dp[i - 2]
+        return dp[n]`
+},
+{
+  id: 'hm-36',
+  title: 'Pacific Atlantic Water Flow',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/pacific-atlantic-water-flow/',
+  description: 'Given an m x n matrix of heights, return a list of grid coordinates where water can flow to both the Pacific and Atlantic oceans.',
+  language: 'python',
+  solution: `class Solution:
+    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:
+        rows, cols = len(heights), len(heights[0])
+        pacific, atlantic = set(), set()
+        def dfs(r, c, visited, prev_height):
+            if (r, c) in visited or r < 0 or c < 0 or r >= rows or c >= cols:
+                return
+            if heights[r][c] < prev_height:
+                return
+            visited.add((r, c))
+            for dr, dc in [(1,0),(-1,0),(0,1),(0,-1)]:
+                dfs(r + dr, c + dc, visited, heights[r][c])
+        for r in range(rows):
+            dfs(r, 0, pacific, heights[r][0])
+            dfs(r, cols - 1, atlantic, heights[r][cols - 1])
+        for c in range(cols):
+            dfs(0, c, pacific, heights[0][c])
+            dfs(rows - 1, c, atlantic, heights[rows - 1][c])
+        return [[r, c] for r, c in pacific & atlantic]`
+},
+    ]
+};
