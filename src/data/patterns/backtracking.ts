@@ -2175,6 +2175,37 @@ export const backtrackingPattern: Pattern = {
         return solve([float(c) for c in cards])`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Airbnb']
 },
+{
+    id: 'bt-80',
+    title: 'Find the Punishment Number of an Integer',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/find-the-punishment-number-of-an-integer/',
+    description: 'Given a positive integer n, return the punishment number of n. The punishment number is the sum of the squares of all integers i such that 1 <= i <= n and the decimal representation of i * i can be partitioned into contiguous substrings whose integer values sum to i.',
+    language: 'python',
+    solution: `class Solution:
+    def punishmentNumber(self, n: int) -> int:
+        def can_partition(s, start, target):
+            if start == len(s):
+                return target == 0
+            if target < 0:
+                return False
+            value = 0
+            for end in range(start, len(s)):
+                value = value * 10 + int(s[end])
+                if value > target:
+                    break
+                if can_partition(s, end + 1, target - value):
+                    return True
+            return False
+
+        total = 0
+        for i in range(1, n + 1):
+            square = i * i
+            if can_partition(str(square), 0, i):
+                total += square
+        return total`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Bloomberg']
+},
     
     ]
 };
