@@ -2206,6 +2206,23 @@ export const backtrackingPattern: Pattern = {
         return total`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Bloomberg']
 },
+{
+    id: 'bt-81',
+    title: 'Sum of All Subset XOR Totals',
+    difficulty: 'Easy',
+    leetcodeUrl: 'https://leetcode.com/problems/sum-of-all-subset-xor-totals/',
+    description: 'The XOR total of an array is defined as the bitwise XOR of all its elements, or 0 if the array is empty. Given an array nums, return the sum of all XOR totals for every subset of nums.',
+    language: 'python',
+    solution: `class Solution:
+    def subsetXORTotal(self, nums: List[int]) -> int:
+        def backtrack(i, current_xor):
+            if i == len(nums):
+                return current_xor
+            return backtrack(i + 1, current_xor ^ nums[i]) + backtrack(i + 1, current_xor)
+
+        return backtrack(0, 0)`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Adobe']
+},
     
     ]
 };
