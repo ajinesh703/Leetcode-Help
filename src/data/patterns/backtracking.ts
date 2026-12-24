@@ -2223,6 +2223,26 @@ export const backtrackingPattern: Pattern = {
         return backtrack(0, 0)`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Adobe']
 },
+{
+    id: 'bt-82',
+    title: 'Target Sum',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/target-sum/',
+    description: 'Given an integer array nums and an integer target, build an expression by adding either + or - before each integer and concatenating them. Return the number of different expressions that evaluate to target.',
+    language: 'python',
+    solution: `class Solution:
+    def findTargetSumWays(self, nums: List[int], target: int) -> int:
+        from functools import lru_cache
+
+        @lru_cache(None)
+        def backtrack(i, total):
+            if i == len(nums):
+                return 1 if total == target else 0
+            return backtrack(i + 1, total + nums[i]) + backtrack(i + 1, total - nums[i])
+
+        return backtrack(0, 0)`,
+    companies: ['Facebook', 'Google', 'Amazon', 'Microsoft', 'Bloomberg']
+},
     
     ]
 };
