@@ -2394,6 +2394,35 @@ export const backtrackingPattern: Pattern = {
         return '' if best < 0 else f"{best // 60:02d}:{best % 60:02d}"`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Apple']
 },
+{
+    id: 'bt-88',
+    title: 'Additive Number',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/additive-number/',
+    description: 'An additive number is a string whose digits can form an additive sequence of at least three numbers, where each number after the first two is the sum of the preceding two. Given a string num containing only digits, return true if it is an additive number. Numbers in the sequence cannot have leading zeros.',
+    language: 'python',
+    solution: `class Solution:
+    def isAdditiveNumber(self, num: str) -> bool:
+        n = len(num)
+
+        def backtrack(start, a, b, count):
+            if start == n:
+                return count >= 3
+            for end in range(start + 1, n + 1):
+                if end - start > 1 and num[start] == '0':
+                    break
+                value = int(num[start:end])
+                if count >= 2 and value != a + b:
+                    if value > a + b:
+                        break
+                    continue
+                if backtrack(end, b, value, count + 1):
+                    return True
+            return False
+
+        return backtrack(0, 0, 0, 0)`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Airbnb']
+},
     
     ]
 };
