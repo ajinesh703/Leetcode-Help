@@ -2423,6 +2423,32 @@ export const backtrackingPattern: Pattern = {
         return backtrack(0, 0, 0, 0)`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Airbnb']
 },
+{
+    id: 'bt-89',
+    title: 'Closest Dessert Cost',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/closest-dessert-cost/',
+    description: 'You must make a dessert with exactly one base flavor and zero or more toppings, using at most two of each topping. Given baseCosts, toppingCosts and a target price, return the closest possible cost of the dessert to target. If there are multiple, return the lower one.',
+    language: 'python',
+    solution: `class Solution:
+    def closestCost(self, baseCosts: List[int], toppingCosts: List[int], target: int) -> int:
+        best = float('inf')
+
+        def backtrack(i, total):
+            nonlocal best
+            diff, best_diff = abs(total - target), abs(best - target)
+            if diff < best_diff or (diff == best_diff and total < best):
+                best = total
+            if i == len(toppingCosts) or total >= target:
+                return
+            for count in range(3):
+                backtrack(i + 1, total + count * toppingCosts[i])
+
+        for base in baseCosts:
+            backtrack(0, base)
+        return best`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Bloomberg', 'Adobe']
+},
     
     ]
 };
