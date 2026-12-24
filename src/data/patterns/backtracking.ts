@@ -2243,6 +2243,33 @@ export const backtrackingPattern: Pattern = {
         return backtrack(0, 0)`,
     companies: ['Facebook', 'Google', 'Amazon', 'Microsoft', 'Bloomberg']
 },
+{
+    id: 'bt-83',
+    title: 'Find Unique Binary String',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/find-unique-binary-string/',
+    description: 'Given an array of strings nums containing n unique binary strings each of length n, return a binary string of length n that does not appear in nums. If there are multiple answers, you may return any of them.',
+    language: 'python',
+    solution: `class Solution:
+    def findDifferentBinaryString(self, nums: List[str]) -> str:
+        n = len(nums)
+        seen = set(nums)
+
+        def backtrack(current):
+            if len(current) == n:
+                candidate = ''.join(current)
+                return candidate if candidate not in seen else None
+            for ch in '01':
+                current.append(ch)
+                found = backtrack(current)
+                if found:
+                    return found
+                current.pop()
+            return None
+
+        return backtrack([])`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Apple']
+},
     
     ]
 };
