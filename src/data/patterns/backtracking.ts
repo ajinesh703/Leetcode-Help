@@ -2621,6 +2621,32 @@ export const backtrackingPattern: Pattern = {
         return best`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Airbnb']
 },
+{
+    id: 'bt-96',
+    title: 'Count Numbers with Unique Digits',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/count-numbers-with-unique-digits/',
+    description: 'Given an integer n, return the count of all numbers with unique digits, x, where 0 <= x < 10^n.',
+    language: 'python',
+    solution: `class Solution:
+    def countNumbersWithUniqueDigits(self, n: int) -> int:
+        used = [False] * 10
+
+        def backtrack(length):
+            if length == n:
+                return 0
+            total = 0
+            for d in range(10):
+                if used[d] or (length == 0 and d == 0):
+                    continue
+                used[d] = True
+                total += 1 + backtrack(length + 1)
+                used[d] = False
+            return total
+
+        return backtrack(0) + 1`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Samsung']
+},
     
     ]
 };
