@@ -2361,6 +2361,39 @@ export const backtrackingPattern: Pattern = {
         return route`,
     companies: ['Google', 'Amazon', 'Facebook', 'Airbnb', 'Uber']
 },
+{
+    id: 'bt-87',
+    title: 'Largest Time for Given Digits',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/largest-time-for-given-digits/',
+    description: 'Given an array arr of 4 digits, find the latest 24-hour time that can be made using each digit exactly once. Return the latest time in HH:MM format, or an empty string if no valid time can be made.',
+    language: 'python',
+    solution: `class Solution:
+    def largestTimeFromDigits(self, arr: List[int]) -> str:
+        best = -1
+        used = [False] * 4
+
+        def backtrack(current):
+            nonlocal best
+            if len(current) == 4:
+                hours = current[0] * 10 + current[1]
+                minutes = current[2] * 10 + current[3]
+                if hours < 24 and minutes < 60:
+                    best = max(best, hours * 60 + minutes)
+                return
+            for i in range(4):
+                if used[i]:
+                    continue
+                used[i] = True
+                current.append(arr[i])
+                backtrack(current)
+                current.pop()
+                used[i] = False
+
+        backtrack([])
+        return '' if best < 0 else f"{best // 60:02d}:{best % 60:02d}"`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Apple']
+},
     
     ]
 };
