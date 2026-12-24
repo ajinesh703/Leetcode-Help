@@ -2560,6 +2560,33 @@ export const backtrackingPattern: Pattern = {
         return backtrack(0)`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
 },
+{
+    id: 'bt-94',
+    title: 'Generate Binary Strings Without Adjacent Zeros',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/',
+    description: 'Given a positive integer n, return all binary strings of length n such that every substring of length 2 contains at least one 1. You may return the answer in any order.',
+    language: 'python',
+    solution: `class Solution:
+    def validStrings(self, n: int) -> List[str]:
+        result = []
+
+        def backtrack(current):
+            if len(current) == n:
+                result.append(''.join(current))
+                return
+            if not current or current[-1] == '1':
+                current.append('0')
+                backtrack(current)
+                current.pop()
+            current.append('1')
+            backtrack(current)
+            current.pop()
+
+        backtrack([])
+        return result`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Adobe']
+},
     
     ]
 };
