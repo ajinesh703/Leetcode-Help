@@ -2587,6 +2587,40 @@ export const backtrackingPattern: Pattern = {
         return result`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Adobe']
 },
+{
+    id: 'bt-95',
+    title: 'Maximum Rows Covered by Columns',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/maximum-rows-covered-by-columns/',
+    description: 'Given an m x n binary matrix and an integer numSelect, choose exactly numSelect distinct columns. A row is covered if every 1 in that row lies in a chosen column. Return the maximum number of rows that can be covered.',
+    language: 'python',
+    solution: `class Solution:
+    def maximumRows(self, matrix: List[List[int]], numSelect: int) -> int:
+        n = len(matrix[0])
+        row_masks = []
+        for row in matrix:
+            mask = 0
+            for j, v in enumerate(row):
+                if v:
+                    mask |= 1 << j
+            row_masks.append(mask)
+        best = 0
+
+        def backtrack(col, chosen, selected):
+            nonlocal best
+            if chosen == numSelect:
+                covered = sum(1 for mask in row_masks if (mask & ~selected) == 0)
+                best = max(best, covered)
+                return
+            if col == n or n - col < numSelect - chosen:
+                return
+            backtrack(col + 1, chosen + 1, selected | (1 << col))
+            backtrack(col + 1, chosen, selected)
+
+        backtrack(0, 0, 0)
+        return best`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Airbnb']
+},
     
     ]
 };
