@@ -2647,6 +2647,32 @@ export const backtrackingPattern: Pattern = {
         return backtrack(0) + 1`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Samsung']
 },
+{
+    id: 'bt-97',
+    title: 'Lexicographical Numbers',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/lexicographical-numbers/',
+    description: 'Given an integer n, return all the numbers in the range [1, n] sorted in lexicographical order.',
+    language: 'python',
+    solution: `class Solution:
+    def lexicalOrder(self, n: int) -> List[int]:
+        result = []
+
+        def backtrack(current):
+            if current > n:
+                return
+            result.append(current)
+            for d in range(10):
+                nxt = current * 10 + d
+                if nxt > n:
+                    break
+                backtrack(nxt)
+
+        for start in range(1, 10):
+            backtrack(start)
+        return result`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Bloomberg', 'Uber']
+},
     
     ]
 };
