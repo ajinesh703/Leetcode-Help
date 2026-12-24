@@ -2270,6 +2270,41 @@ export const backtrackingPattern: Pattern = {
         return backtrack([])`,
     companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Apple']
 },
+{
+    id: 'bt-84',
+    title: 'Construct Smallest Number From DI String',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/construct-smallest-number-from-di-string/',
+    description: 'Given a 0-indexed string pattern of length n consisting of the characters I (increasing) and D (decreasing), return the lexicographically smallest string num of length n + 1 that uses the digits 1 to 9 at most once and matches the pattern.',
+    language: 'python',
+    solution: `class Solution:
+    def smallestNumber(self, pattern: str) -> str:
+        n = len(pattern)
+        used = [False] * 10
+        result = []
+
+        def backtrack(i):
+            if i == n + 1:
+                return True
+            for d in range(1, 10):
+                if used[d]:
+                    continue
+                if i > 0:
+                    prev = result[-1]
+                    if (pattern[i - 1] == 'I') != (prev < d):
+                        continue
+                used[d] = True
+                result.append(d)
+                if backtrack(i + 1):
+                    return True
+                result.pop()
+                used[d] = False
+            return False
+
+        backtrack(0)
+        return ''.join(map(str, result))`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
+},
     
     ]
 };
