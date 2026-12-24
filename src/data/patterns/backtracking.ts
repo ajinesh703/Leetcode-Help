@@ -2305,6 +2305,27 @@ export const backtrackingPattern: Pattern = {
         return ''.join(map(str, result))`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
 },
+{
+    id: 'bt-85',
+    title: 'Count Number of Maximum Bitwise-OR Subsets',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/',
+    description: 'Given an integer array nums, find the maximum possible bitwise OR of a subset of nums and return the number of different non-empty subsets with the maximum bitwise OR.',
+    language: 'python',
+    solution: `class Solution:
+    def countMaxOrSubsets(self, nums: List[int]) -> int:
+        max_or = 0
+        for n in nums:
+            max_or |= n
+
+        def backtrack(i, current):
+            if i == len(nums):
+                return 1 if current == max_or else 0
+            return backtrack(i + 1, current | nums[i]) + backtrack(i + 1, current)
+
+        return backtrack(0, 0)`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Bloomberg']
+},
     
     ]
 };
