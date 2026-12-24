@@ -2701,6 +2701,77 @@ export const backtrackingPattern: Pattern = {
         return backtrack(0, desiredTotal)`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Airbnb']
 },
+{
+    id: 'bt-99',
+    title: 'Stickers to Spell Word',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/stickers-to-spell-word/',
+    description: 'Given n different stickers (each with a lowercase word) and a target string, return the minimum number of stickers needed to spell out the target by cutting individual letters from stickers. You can use each sticker unlimited times. Return -1 if the task is impossible.',
+    language: 'python',
+    solution: `class Solution:
+    def minStickers(self, stickers: List[str], target: str) -> int:
+        from collections import Counter
+        from functools import lru_cache
+        sticker_counts = [Counter(s) for s in stickers]
+
+        @lru_cache(None)
+        def backtrack(remaining):
+            if not remaining:
+                return 0
+            need = Counter(remaining)
+            first = remaining[0]
+            best = float('inf')
+            for sc in sticker_counts:
+                if first not in sc:
+                    continue
+                nxt = ''.join(ch * (cnt - sc.get(ch, 0))
+                              for ch, cnt in sorted(need.items())
+                              if cnt > sc.get(ch, 0))
+                best = min(best, 1 + backtrack(nxt))
+            return best
+
+        answer = backtrack(''.join(sorted(target)))
+        return -1 if answer == float('inf') else answer`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Palantir']
+},
+{
+    id: 'bt-100',
+    title: 'Split Array into Fibonacci Sequence',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/split-array-into-fibonacci-sequence/',
+    description: 'Given a string num of digits, split it into a Fibonacci-like sequence of at least three non-negative integers, each fitting in a 32-bit signed integer and without leading zeros (except the number 0 itself). Return any valid sequence, or an empty list if impossible.',
+    language: 'python',
+    solution: `class Solution:
+    def splitIntoFibonacci(self, num: str) -> List[int]:
+        LIMIT = 2 ** 31 - 1
+        result = []
+
+        def backtrack(start):
+            if start == len(num):
+                return len(result) >= 3
+            value = 0
+            for end in range(start, len(num)):
+                if end > start and num[start] == '0':
+                    break
+                value = value * 10 + int(num[end])
+                if value > LIMIT:
+                    break
+                if len(result) >= 2:
+                    expected = result[-1] + result[-2]
+                    if value < expected:
+                        continue
+                    if value > expected:
+                        break
+                result.append(value)
+                if backtrack(end + 1):
+                    return True
+                result.pop()
+            return False
+
+        backtrack(0)
+        return result`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Bloomberg', 'Adobe']
+},
     
     ]
 };
