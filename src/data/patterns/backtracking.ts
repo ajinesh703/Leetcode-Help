@@ -2481,6 +2481,32 @@ export const backtrackingPattern: Pattern = {
         return best`,
     companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
 },
+{
+    id: 'bt-91',
+    title: 'Binary Tree Paths',
+    difficulty: 'Easy',
+    leetcodeUrl: 'https://leetcode.com/problems/binary-tree-paths/',
+    description: 'Given the root of a binary tree, return all root-to-leaf paths in any order. A leaf is a node with no children.',
+    language: 'python',
+    solution: `class Solution:
+    def binaryTreePaths(self, root: Optional[TreeNode]) -> List[str]:
+        result = []
+
+        def backtrack(node, path):
+            if not node:
+                return
+            path.append(str(node.val))
+            if not node.left and not node.right:
+                result.append('->'.join(path))
+            else:
+                backtrack(node.left, path)
+                backtrack(node.right, path)
+            path.pop()
+
+        backtrack(root, [])
+        return result`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Bloomberg']
+},
     
     ]
 };
