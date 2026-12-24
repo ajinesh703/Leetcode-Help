@@ -2507,6 +2507,32 @@ export const backtrackingPattern: Pattern = {
         return result`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Bloomberg']
 },
+{
+    id: 'bt-92',
+    title: 'Path Sum II',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/path-sum-ii/',
+    description: 'Given the root of a binary tree and an integer targetSum, return all root-to-leaf paths where the sum of the node values in the path equals targetSum. Each path should be returned as a list of the node values.',
+    language: 'python',
+    solution: `class Solution:
+    def pathSum(self, root: Optional[TreeNode], targetSum: int) -> List[List[int]]:
+        result = []
+
+        def backtrack(node, remaining, path):
+            if not node:
+                return
+            path.append(node.val)
+            remaining -= node.val
+            if not node.left and not node.right and remaining == 0:
+                result.append(path[:])
+            backtrack(node.left, remaining, path)
+            backtrack(node.right, remaining, path)
+            path.pop()
+
+        backtrack(root, targetSum, [])
+        return result`,
+    companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Bloomberg']
+},
     
     ]
 };
