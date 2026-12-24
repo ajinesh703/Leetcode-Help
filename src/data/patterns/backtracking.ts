@@ -2673,6 +2673,34 @@ export const backtrackingPattern: Pattern = {
         return result`,
     companies: ['Amazon', 'Google', 'Facebook', 'Bloomberg', 'Uber']
 },
+{
+    id: 'bt-98',
+    title: 'Can I Win',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/can-i-win/',
+    description: 'Two players take turns choosing an integer from 1 to maxChoosableInteger without reusing numbers, adding it to a running total. The player who first makes the total reach or exceed desiredTotal wins. Return true if the first player can force a win assuming both play optimally.',
+    language: 'python',
+    solution: `class Solution:
+    def canIWin(self, maxChoosableInteger: int, desiredTotal: int) -> bool:
+        from functools import lru_cache
+        if desiredTotal <= 0:
+            return True
+        if maxChoosableInteger * (maxChoosableInteger + 1) // 2 < desiredTotal:
+            return False
+
+        @lru_cache(None)
+        def backtrack(used, remaining):
+            for i in range(1, maxChoosableInteger + 1):
+                bit = 1 << (i - 1)
+                if used & bit:
+                    continue
+                if i >= remaining or not backtrack(used | bit, remaining - i):
+                    return True
+            return False
+
+        return backtrack(0, desiredTotal)`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Airbnb']
+},
     
     ]
 };
