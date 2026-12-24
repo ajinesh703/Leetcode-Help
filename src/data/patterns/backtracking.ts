@@ -2326,6 +2326,41 @@ export const backtrackingPattern: Pattern = {
         return backtrack(0, 0)`,
     companies: ['Amazon', 'Google', 'Facebook', 'Apple', 'Bloomberg']
 },
+{
+    id: 'bt-86',
+    title: 'Reconstruct Itinerary',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/reconstruct-itinerary/',
+    description: 'Given a list of airline tickets where tickets[i] = [from, to], reconstruct the itinerary in order and return it. The itinerary must begin with JFK and use all tickets exactly once. If multiple valid itineraries exist, return the one with the smallest lexical order.',
+    language: 'python',
+    solution: `class Solution:
+    def findItinerary(self, tickets: List[List[str]]) -> List[str]:
+        from collections import defaultdict
+        graph = defaultdict(list)
+        for src, dst in sorted(tickets):
+            graph[src].append(dst)
+        total = len(tickets)
+        route = ['JFK']
+
+        def backtrack():
+            if len(route) == total + 1:
+                return True
+            src = route[-1]
+            for i in range(len(graph[src])):
+                if i > 0 and graph[src][i] == graph[src][i - 1]:
+                    continue
+                dst = graph[src].pop(i)
+                route.append(dst)
+                if backtrack():
+                    return True
+                route.pop()
+                graph[src].insert(i, dst)
+            return False
+
+        backtrack()
+        return route`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Airbnb', 'Uber']
+},
     
     ]
 };
