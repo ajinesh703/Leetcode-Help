@@ -2533,6 +2533,33 @@ export const backtrackingPattern: Pattern = {
         return result`,
     companies: ['Amazon', 'Google', 'Facebook', 'Microsoft', 'Bloomberg']
 },
+{
+    id: 'bt-93',
+    title: 'Word Break II',
+    difficulty: 'Hard',
+    leetcodeUrl: 'https://leetcode.com/problems/word-break-ii/',
+    description: 'Given a string s and a dictionary of strings wordDict, add spaces in s to construct a sentence where each word is a valid dictionary word. Return all such possible sentences in any order.',
+    language: 'python',
+    solution: `class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> List[str]:
+        from functools import lru_cache
+        words = set(wordDict)
+
+        @lru_cache(None)
+        def backtrack(start):
+            if start == len(s):
+                return ['']
+            sentences = []
+            for end in range(start + 1, len(s) + 1):
+                word = s[start:end]
+                if word in words:
+                    for rest in backtrack(end):
+                        sentences.append(word + (' ' + rest if rest else ''))
+            return sentences
+
+        return backtrack(0)`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
+},
     
     ]
 };
