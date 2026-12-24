@@ -2449,6 +2449,38 @@ export const backtrackingPattern: Pattern = {
         return best`,
     companies: ['Amazon', 'Google', 'Facebook', 'Bloomberg', 'Adobe']
 },
+{
+    id: 'bt-90',
+    title: 'Maximum Compatibility Score Sum',
+    difficulty: 'Medium',
+    leetcodeUrl: 'https://leetcode.com/problems/maximum-compatibility-score-sum/',
+    description: 'Given m students and m mentors, each with n yes/no survey answers, pair every student with exactly one mentor. The compatibility score of a pair is the number of answers that are the same. Return the maximum compatibility score sum that can be achieved.',
+    language: 'python',
+    solution: `class Solution:
+    def maxCompatibilitySum(self, students: List[List[int]], mentors: List[List[int]]) -> int:
+        m = len(students)
+        used = [False] * m
+        best = 0
+
+        def score(s, t):
+            return sum(a == b for a, b in zip(s, t))
+
+        def backtrack(i, total):
+            nonlocal best
+            if i == m:
+                best = max(best, total)
+                return
+            for j in range(m):
+                if used[j]:
+                    continue
+                used[j] = True
+                backtrack(i + 1, total + score(students[i], mentors[j]))
+                used[j] = False
+
+        backtrack(0, 0)
+        return best`,
+    companies: ['Google', 'Amazon', 'Facebook', 'Microsoft', 'Uber']
+},
     
     ]
 };
