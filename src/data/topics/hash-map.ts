@@ -867,5 +867,21 @@ export const hashMapTopic: Topic = {
             prefix_count[total] = prefix_count.get(total, 0) + 1
         return result`
 },
+{
+  id: 'hm-42',
+  title: 'First Unique Character in a String',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/first-unique-character-in-a-string/',
+  description: 'Given a string s, return the index of the first non-repeating character, or -1.',
+  language: 'python',
+  solution: `class Solution:
+    def firstUniqChar(self, s: str) -> int:
+        from collections import Counter
+        count = Counter(s)
+        for i, char in enumerate(s):
+            if count[char] == 1:
+                return i
+        return -1`
+},
     ]
 };
