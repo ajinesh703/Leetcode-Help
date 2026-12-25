@@ -966,5 +966,17 @@ export const hashMapTopic: Topic = {
             n = sum(int(d) ** 2 for d in str(n))
         return n == 1`
 },
+{
+  id: 'hm-48',
+  title: 'Majority Element',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/majority-element/',
+  description: 'Given an array nums of size n, return the element that appears more than n / 2 times.',
+  language: 'python',
+  solution: `class Solution:
+    def majorityElement(self, nums: List[int]) -> int:
+        from collections import Counter
+        return Counter(nums).most_common(1)[0][0]`
+},
     ]
 };
