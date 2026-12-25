@@ -788,5 +788,21 @@ export const hashMapTopic: Topic = {
             dfs(rows - 1, c, atlantic, heights[rows - 1][c])
         return [[r, c] for r, c in pacific & atlantic]`
 },
+{
+  id: 'hm-37',
+  title: 'Contains Duplicate',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/contains-duplicate/',
+  description: 'Given an integer array nums, return true if any value appears at least twice.',
+  language: 'python',
+  solution: `class Solution:
+    def containsDuplicate(self, nums: List[int]) -> bool:
+        seen = set()
+        for num in nums:
+            if num in seen:
+                return True
+            seen.add(num)
+        return False`
+},
     ]
 };
