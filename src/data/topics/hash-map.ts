@@ -883,5 +883,130 @@ export const hashMapTopic: Topic = {
                 return i
         return -1`
 },
+{
+  id: 'hm-43',
+  title: 'Isomorphic Strings',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/isomorphic-strings/',
+  description: 'Given two strings s and t, determine if they are isomorphic.',
+  language: 'python',
+  solution: `class Solution:
+    def isIsomorphic(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+        s_to_t, t_to_s = {}, {}
+        for a, b in zip(s, t):
+            if s_to_t.setdefault(a, b) != b or t_to_s.setdefault(b, a) != a:
+                return False
+        return True`
+},
+{
+  id: 'hm-44',
+  title: 'Ransom Note',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/ransom-note/',
+  description: 'Return true if ransomNote can be constructed using the letters of magazine.',
+  language: 'python',
+  solution: `class Solution:
+    def canConstruct(self, ransomNote: str, magazine: str) -> bool:
+        from collections import Counter
+        return not (Counter(ransomNote) - Counter(magazine))`
+},
+{
+  id: 'hm-45',
+  title: 'Intersection of Two Arrays',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/intersection-of-two-arrays/',
+  description: 'Given two integer arrays, return an array of their unique common elements.',
+  language: 'python',
+  solution: `class Solution:
+    def intersection(self, nums1: List[int], nums2: List[int]) -> List[int]:
+        return list(set(nums1) & set(nums2))`
+},
+{
+  id: 'hm-46',
+  title: 'Minimum Window Substring',
+  difficulty: 'Hard',
+  leetcodeUrl: 'https://leetcode.com/problems/minimum-window-substring/',
+  description: 'Given strings s and t, return the minimum window of s that contains every character of t, including duplicates.',
+  language: 'python',
+  solution: `class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        from collections import Counter
+        need = Counter(t)
+        missing = len(t)
+        left = start = end = 0
+        for right, char in enumerate(s, 1):
+            if need[char] > 0:
+                missing -= 1
+            need[char] -= 1
+            if missing == 0:
+                while need[s[left]] < 0:
+                    need[s[left]] += 1
+                    left += 1
+                if end == 0 or right - left < end - start:
+                    start, end = left, right
+                need[s[left]] += 1
+                missing += 1
+                left += 1
+        return s[start:end]`
+},
+{
+  id: 'hm-47',
+  title: 'Happy Number',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/happy-number/',
+  description: 'Determine if a number is happy by repeatedly replacing it with the sum of the squares of its digits until it becomes 1 or loops.',
+  language: 'python',
+  solution: `class Solution:
+    def isHappy(self, n: int) -> bool:
+        seen = set()
+        while n != 1 and n not in seen:
+            seen.add(n)
+            n = sum(int(d) ** 2 for d in str(n))
+        return n == 1`
+},
+{
+  id: 'hm-48',
+  title: 'Majority Element',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/majority-element/',
+  description: 'Given an array nums of size n, return the element that appears more than n / 2 times.',
+  language: 'python',
+  solution: `class Solution:
+    def majorityElement(self, nums: List[int]) -> int:
+        from collections import Counter
+        return Counter(nums).most_common(1)[0][0]`
+},
+{
+  id: 'hm-49',
+  title: 'Single Number',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/single-number/',
+  description: 'Every element in the array appears twice except for one. Find that single one in O(n) time and O(1) space.',
+  language: 'python',
+  solution: `class Solution:
+    def singleNumber(self, nums: List[int]) -> int:
+        result = 0
+        for num in nums:
+            result ^= num
+        return result`
+},
+{
+  id: 'hm-50',
+  title: 'Contains Duplicate II',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/contains-duplicate-ii/',
+  description: 'Return true if there are two equal elements whose indices differ by at most k.',
+  language: 'python',
+  solution: `class Solution:
+    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
+        last_seen = {}
+        for i, num in enumerate(nums):
+            if num in last_seen and i - last_seen[num] <= k:
+                return True
+            last_seen[num] = i
+        return False`
+},
     ]
 };
