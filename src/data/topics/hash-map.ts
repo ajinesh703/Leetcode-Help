@@ -900,5 +900,17 @@ export const hashMapTopic: Topic = {
                 return False
         return True`
 },
+{
+  id: 'hm-44',
+  title: 'Ransom Note',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/ransom-note/',
+  description: 'Return true if ransomNote can be constructed using the letters of magazine.',
+  language: 'python',
+  solution: `class Solution:
+    def canConstruct(self, ransomNote: str, magazine: str) -> bool:
+        from collections import Counter
+        return not (Counter(ransomNote) - Counter(magazine))`
+},
     ]
 };
