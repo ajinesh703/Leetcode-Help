@@ -883,5 +883,22 @@ export const hashMapTopic: Topic = {
                 return i
         return -1`
 },
+{
+  id: 'hm-43',
+  title: 'Isomorphic Strings',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/isomorphic-strings/',
+  description: 'Given two strings s and t, determine if they are isomorphic.',
+  language: 'python',
+  solution: `class Solution:
+    def isIsomorphic(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+        s_to_t, t_to_s = {}, {}
+        for a, b in zip(s, t):
+            if s_to_t.setdefault(a, b) != b or t_to_s.setdefault(b, a) != a:
+                return False
+        return True`
+},
     ]
 };
