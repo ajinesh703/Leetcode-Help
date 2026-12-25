@@ -912,5 +912,59 @@ export const hashMapTopic: Topic = {
         from collections import Counter
         return not (Counter(ransomNote) - Counter(magazine))`
 },
+{
+  id: 'hm-45',
+  title: 'Intersection of Two Arrays',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/intersection-of-two-arrays/',
+  description: 'Given two integer arrays, return an array of their unique common elements.',
+  language: 'python',
+  solution: `class Solution:
+    def intersection(self, nums1: List[int], nums2: List[int]) -> List[int]:
+        return list(set(nums1) & set(nums2))`
+},
+{
+  id: 'hm-46',
+  title: 'Minimum Window Substring',
+  difficulty: 'Hard',
+  leetcodeUrl: 'https://leetcode.com/problems/minimum-window-substring/',
+  description: 'Given strings s and t, return the minimum window of s that contains every character of t, including duplicates.',
+  language: 'python',
+  solution: `class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        from collections import Counter
+        need = Counter(t)
+        missing = len(t)
+        left = start = end = 0
+        for right, char in enumerate(s, 1):
+            if need[char] > 0:
+                missing -= 1
+            need[char] -= 1
+            if missing == 0:
+                while need[s[left]] < 0:
+                    need[s[left]] += 1
+                    left += 1
+                if end == 0 or right - left < end - start:
+                    start, end = left, right
+                need[s[left]] += 1
+                missing += 1
+                left += 1
+        return s[start:end]`
+},
+{
+  id: 'hm-47',
+  title: 'Happy Number',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/happy-number/',
+  description: 'Determine if a number is happy by repeatedly replacing it with the sum of the squares of its digits until it becomes 1 or loops.',
+  language: 'python',
+  solution: `class Solution:
+    def isHappy(self, n: int) -> bool:
+        seen = set()
+        while n != 1 and n not in seen:
+            seen.add(n)
+            n = sum(int(d) ** 2 for d in str(n))
+        return n == 1`
+},
     ]
 };
