@@ -816,5 +816,20 @@ export const hashMapTopic: Topic = {
         from collections import Counter
         return Counter(s) == Counter(t)`
 },
+{
+  id: 'hm-39',
+  title: 'Group Anagrams',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/group-anagrams/',
+  description: 'Given an array of strings strs, group the anagrams together.',
+  language: 'python',
+  solution: `class Solution:
+    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
+        groups = {}
+        for word in strs:
+            key = ''.join(sorted(word))
+            groups.setdefault(key, []).append(word)
+        return list(groups.values())`
+},
     ]
 };
