@@ -804,5 +804,17 @@ export const hashMapTopic: Topic = {
             seen.add(num)
         return False`
 },
+{
+  id: 'hm-38',
+  title: 'Valid Anagram',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/valid-anagram/',
+  description: 'Given two strings s and t, return true if t is an anagram of s.',
+  language: 'python',
+  solution: `class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        from collections import Counter
+        return Counter(s) == Counter(t)`
+},
     ]
 };
