@@ -978,5 +978,35 @@ export const hashMapTopic: Topic = {
         from collections import Counter
         return Counter(nums).most_common(1)[0][0]`
 },
+{
+  id: 'hm-49',
+  title: 'Single Number',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/single-number/',
+  description: 'Every element in the array appears twice except for one. Find that single one in O(n) time and O(1) space.',
+  language: 'python',
+  solution: `class Solution:
+    def singleNumber(self, nums: List[int]) -> int:
+        result = 0
+        for num in nums:
+            result ^= num
+        return result`
+},
+{
+  id: 'hm-50',
+  title: 'Contains Duplicate II',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/contains-duplicate-ii/',
+  description: 'Return true if there are two equal elements whose indices differ by at most k.',
+  language: 'python',
+  solution: `class Solution:
+    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
+        last_seen = {}
+        for i, num in enumerate(nums):
+            if num in last_seen and i - last_seen[num] <= k:
+                return True
+            last_seen[num] = i
+        return False`
+},
     ]
 };
