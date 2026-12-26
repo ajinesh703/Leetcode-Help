@@ -1106,5 +1106,17 @@ export const hashMapTopic: Topic = {
             remainders[total] = remainders.get(total, 0) + 1
         return result`
 },
+{
+  id: 'hm-57',
+  title: 'Find the Difference',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/find-the-difference/',
+  description: 'String t is made by shuffling s and adding one more letter. Return the added letter.',
+  language: 'python',
+  solution: `class Solution:
+    def findTheDifference(self, s: str, t: str) -> str:
+        from collections import Counter
+        return next(iter(Counter(t) - Counter(s)))`
+},
     ]
 };
