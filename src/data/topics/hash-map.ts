@@ -1022,5 +1022,18 @@ export const hashMapTopic: Topic = {
             return False
         return len(set(zip(pattern, words))) == len(set(pattern)) == len(set(words))`
 },
+{
+  id: 'hm-52',
+  title: '4Sum II',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/4sum-ii/',
+  description: 'Given four integer arrays, count the tuples (i, j, k, l) whose elements add up to zero.',
+  language: 'python',
+  solution: `class Solution:
+    def fourSumCount(self, nums1: List[int], nums2: List[int], nums3: List[int], nums4: List[int]) -> int:
+        from collections import Counter
+        pair_sums = Counter(a + b for a in nums1 for b in nums2)
+        return sum(pair_sums[-(c + d)] for c in nums3 for d in nums4)`
+},
     ]
 };
