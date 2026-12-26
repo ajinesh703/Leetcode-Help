@@ -1173,5 +1173,20 @@ export const hashMapTopic: Topic = {
             seen[num] = seen.get(num, 0) + 1
         return pairs`
 },
+{
+  id: 'hm-62',
+  title: 'Find Common Characters',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/find-common-characters/',
+  description: 'Return all characters that appear in every string of the array, including duplicates.',
+  language: 'python',
+  solution: `class Solution:
+    def commonChars(self, words: List[str]) -> List[str]:
+        from collections import Counter
+        common = Counter(words[0])
+        for word in words[1:]:
+            common &= Counter(word)
+        return list(common.elements())`
+},
     ]
 };
