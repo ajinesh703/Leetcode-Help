@@ -1035,5 +1035,28 @@ export const hashMapTopic: Topic = {
         pair_sums = Counter(a + b for a in nums1 for b in nums2)
         return sum(pair_sums[-(c + d)] for c in nums3 for d in nums4)`
 },
+{
+  id: 'hm-53',
+  title: 'Find All Anagrams in a String',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/find-all-anagrams-in-a-string/',
+  description: 'Given strings s and p, return all start indices of anagrams of p in s.',
+  language: 'python',
+  solution: `class Solution:
+    def findAnagrams(self, s: str, p: str) -> List[int]:
+        from collections import Counter
+        need, window = Counter(p), Counter()
+        result = []
+        for i, char in enumerate(s):
+            window[char] += 1
+            if i >= len(p):
+                left = s[i - len(p)]
+                window[left] -= 1
+                if window[left] == 0:
+                    del window[left]
+            if window == need:
+                result.append(i - len(p) + 1)
+        return result`
+},
     ]
 };
