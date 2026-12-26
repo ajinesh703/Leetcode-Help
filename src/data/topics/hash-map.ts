@@ -1315,5 +1315,17 @@ export const hashMapTopic: Topic = {
         present = set(nums)
         return [i for i in range(1, len(nums) + 1) if i not in present]`
 },
+{
+  id: 'hm-69',
+  title: 'Keyboard Row',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/keyboard-row/',
+  description: 'Return the words that can be typed using letters from only one row of an American keyboard.',
+  language: 'python',
+  solution: `class Solution:
+    def findWords(self, words: List[str]) -> List[str]:
+        rows = [set('qwertyuiop'), set('asdfghjkl'), set('zxcvbnm')]
+        return [w for w in words if any(set(w.lower()) <= row for row in rows)]`
+},
     ]
 };
