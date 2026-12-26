@@ -1077,5 +1077,17 @@ export const hashMapTopic: Topic = {
                 first_index[balance] = i
         return longest`
 },
+{
+  id: 'hm-55',
+  title: 'Jewels and Stones',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/jewels-and-stones/',
+  description: 'Given the jewel types and the stones you have, count how many of your stones are jewels.',
+  language: 'python',
+  solution: `class Solution:
+    def numJewelsInStones(self, jewels: str, stones: str) -> int:
+        jewel_set = set(jewels)
+        return sum(stone in jewel_set for stone in stones)`
+},
     ]
 };
