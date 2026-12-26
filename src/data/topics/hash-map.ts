@@ -1058,5 +1058,24 @@ export const hashMapTopic: Topic = {
                 result.append(i - len(p) + 1)
         return result`
 },
+{
+  id: 'hm-54',
+  title: 'Contiguous Array',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/contiguous-array/',
+  description: 'Given a binary array, return the length of the longest subarray with an equal number of 0s and 1s.',
+  language: 'python',
+  solution: `class Solution:
+    def findMaxLength(self, nums: List[int]) -> int:
+        first_index = {0: -1}
+        balance = longest = 0
+        for i, num in enumerate(nums):
+            balance += 1 if num == 1 else -1
+            if balance in first_index:
+                longest = max(longest, i - first_index[balance])
+            else:
+                first_index[balance] = i
+        return longest`
+},
     ]
 };
