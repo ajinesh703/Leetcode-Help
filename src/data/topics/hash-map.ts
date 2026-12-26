@@ -1303,5 +1303,17 @@ export const hashMapTopic: Topic = {
         from collections import Counter
         return list((Counter(nums1) & Counter(nums2)).elements())`
 },
+{
+  id: 'hm-68',
+  title: 'Find All Numbers Disappeared in an Array',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/',
+  description: 'Given n integers in the range 1 to n, return the numbers in that range that are missing.',
+  language: 'python',
+  solution: `class Solution:
+    def findDisappearedNumbers(self, nums: List[int]) -> List[int]:
+        present = set(nums)
+        return [i for i in range(1, len(nums) + 1) if i not in present]`
+},
     ]
 };
