@@ -1327,5 +1327,19 @@ export const hashMapTopic: Topic = {
         rows = [set('qwertyuiop'), set('asdfghjkl'), set('zxcvbnm')]
         return [w for w in words if any(set(w.lower()) <= row for row in rows)]`
 },
+{
+  id: 'hm-70',
+  title: 'Minimum Index Sum of Two Lists',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/minimum-index-sum-of-two-lists/',
+  description: 'Return the common strings of two lists that have the smallest sum of indices.',
+  language: 'python',
+  solution: `class Solution:
+    def findRestaurant(self, list1: List[str], list2: List[str]) -> List[str]:
+        index = {name: i for i, name in enumerate(list1)}
+        sums = {name: index[name] + j for j, name in enumerate(list2) if name in index}
+        best = min(sums.values())
+        return [name for name, total in sums.items() if total == best]`
+},
     ]
 };
