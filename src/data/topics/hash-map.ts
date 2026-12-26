@@ -1251,5 +1251,26 @@ export const hashMapTopic: Topic = {
         import random
         return random.choice(self.values)`
 },
+{
+  id: 'hm-65',
+  title: 'Copy List with Random Pointer',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/copy-list-with-random-pointer/',
+  description: 'Make a deep copy of a linked list where each node also has a random pointer.',
+  language: 'python',
+  solution: `class Solution:
+    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
+        copies = {None: None}
+        node = head
+        while node:
+            copies[node] = Node(node.val)
+            node = node.next
+        node = head
+        while node:
+            copies[node].next = copies[node.next]
+            copies[node].random = copies[node.random]
+            node = node.next
+        return copies[head]`
+},
     ]
 };
