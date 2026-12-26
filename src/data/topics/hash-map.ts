@@ -1118,5 +1118,19 @@ export const hashMapTopic: Topic = {
         from collections import Counter
         return next(iter(Counter(t) - Counter(s)))`
 },
+{
+  id: 'hm-58',
+  title: 'Longest Palindrome',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/longest-palindrome/',
+  description: 'Given a string s, return the length of the longest palindrome that can be built with its letters.',
+  language: 'python',
+  solution: `class Solution:
+    def longestPalindrome(self, s: str) -> int:
+        odd = set()
+        for char in s:
+            odd ^= {char}
+        return len(s) - max(len(odd) - 1, 0)`
+},
     ]
 };
