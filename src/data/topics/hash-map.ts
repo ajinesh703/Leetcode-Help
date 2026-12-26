@@ -1157,5 +1157,21 @@ export const hashMapTopic: Topic = {
         counts = Counter(arr).values()
         return len(counts) == len(set(counts))`
 },
+{
+  id: 'hm-61',
+  title: 'Number of Good Pairs',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/number-of-good-pairs/',
+  description: 'Count the pairs (i, j) where nums[i] == nums[j] and i < j.',
+  language: 'python',
+  solution: `class Solution:
+    def numIdenticalPairs(self, nums: List[int]) -> int:
+        seen = {}
+        pairs = 0
+        for num in nums:
+            pairs += seen.get(num, 0)
+            seen[num] = seen.get(num, 0) + 1
+        return pairs`
+},
     ]
 };
