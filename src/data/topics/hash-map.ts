@@ -1144,5 +1144,18 @@ export const hashMapTopic: Topic = {
         from collections import Counter
         return ''.join(char * freq for char, freq in Counter(s).most_common())`
 },
+{
+  id: 'hm-60',
+  title: 'Unique Number of Occurrences',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/unique-number-of-occurrences/',
+  description: 'Return true if the number of occurrences of each value in the array is unique.',
+  language: 'python',
+  solution: `class Solution:
+    def uniqueOccurrences(self, arr: List[int]) -> bool:
+        from collections import Counter
+        counts = Counter(arr).values()
+        return len(counts) == len(set(counts))`
+},
     ]
 };
