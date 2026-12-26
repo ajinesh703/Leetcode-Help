@@ -1218,5 +1218,38 @@ export const hashMapTopic: Topic = {
         index = key % self.size
         self.buckets[index] = [p for p in self.buckets[index] if p[0] != key]`
 },
+{
+  id: 'hm-64',
+  title: 'Insert Delete GetRandom O(1)',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/insert-delete-getrandom-o1/',
+  description: 'Design a set that supports insert, remove and getRandom in average O(1) time.',
+  language: 'python',
+  solution: `class RandomizedSet:
+    def __init__(self):
+        self.values = []
+        self.index = {}
+
+    def insert(self, val: int) -> bool:
+        if val in self.index:
+            return False
+        self.index[val] = len(self.values)
+        self.values.append(val)
+        return True
+
+    def remove(self, val: int) -> bool:
+        if val not in self.index:
+            return False
+        i, last = self.index[val], self.values[-1]
+        self.values[i] = last
+        self.index[last] = i
+        self.values.pop()
+        del self.index[val]
+        return True
+
+    def getRandom(self) -> int:
+        import random
+        return random.choice(self.values)`
+},
     ]
 };
