@@ -1008,5 +1008,19 @@ export const hashMapTopic: Topic = {
             last_seen[num] = i
         return False`
 },
+{
+  id: 'hm-51',
+  title: 'Word Pattern',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/word-pattern/',
+  description: 'Given a pattern and a string s, check if s follows the same pattern.',
+  language: 'python',
+  solution: `class Solution:
+    def wordPattern(self, pattern: str, s: str) -> bool:
+        words = s.split()
+        if len(pattern) != len(words):
+            return False
+        return len(set(zip(pattern, words))) == len(set(pattern)) == len(set(words))`
+},
     ]
 };
