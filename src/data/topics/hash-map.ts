@@ -1132,5 +1132,17 @@ export const hashMapTopic: Topic = {
             odd ^= {char}
         return len(s) - max(len(odd) - 1, 0)`
 },
+{
+  id: 'hm-59',
+  title: 'Sort Characters By Frequency',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/sort-characters-by-frequency/',
+  description: 'Given a string s, sort it in decreasing order based on the frequency of characters.',
+  language: 'python',
+  solution: `class Solution:
+    def frequencySort(self, s: str) -> str:
+        from collections import Counter
+        return ''.join(char * freq for char, freq in Counter(s).most_common())`
+},
     ]
 };
