@@ -1291,5 +1291,17 @@ export const hashMapTopic: Topic = {
                 waiting[num] = waiting.get(num, 0) + 1
         return operations`
 },
+{
+  id: 'hm-67',
+  title: 'Intersection of Two Arrays II',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/intersection-of-two-arrays-ii/',
+  description: 'Return the common elements of two arrays, keeping duplicates as often as they appear in both.',
+  language: 'python',
+  solution: `class Solution:
+    def intersect(self, nums1: List[int], nums2: List[int]) -> List[int]:
+        from collections import Counter
+        return list((Counter(nums1) & Counter(nums2)).elements())`
+},
     ]
 };
