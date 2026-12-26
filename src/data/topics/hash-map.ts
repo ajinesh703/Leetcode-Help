@@ -1272,5 +1272,24 @@ export const hashMapTopic: Topic = {
             node = node.next
         return copies[head]`
 },
+{
+  id: 'hm-66',
+  title: 'Max Number of K-Sum Pairs',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/max-number-of-k-sum-pairs/',
+  description: 'Return the maximum number of operations that remove two numbers whose sum equals k.',
+  language: 'python',
+  solution: `class Solution:
+    def maxOperations(self, nums: List[int], k: int) -> int:
+        waiting = {}
+        operations = 0
+        for num in nums:
+            if waiting.get(k - num, 0) > 0:
+                waiting[k - num] -= 1
+                operations += 1
+            else:
+                waiting[num] = waiting.get(num, 0) + 1
+        return operations`
+},
     ]
 };
