@@ -1089,5 +1089,22 @@ export const hashMapTopic: Topic = {
         jewel_set = set(jewels)
         return sum(stone in jewel_set for stone in stones)`
 },
+{
+  id: 'hm-56',
+  title: 'Subarray Sums Divisible by K',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/subarray-sums-divisible-by-k/',
+  description: 'Given an integer array nums and an integer k, count the non-empty subarrays whose sum is divisible by k.',
+  language: 'python',
+  solution: `class Solution:
+    def subarraysDivByK(self, nums: List[int], k: int) -> int:
+        remainders = {0: 1}
+        total = result = 0
+        for num in nums:
+            total = (total + num) % k
+            result += remainders.get(total, 0)
+            remainders[total] = remainders.get(total, 0) + 1
+        return result`
+},
     ]
 };
