@@ -1491,5 +1491,26 @@ export const hashMapTopic: Topic = {
         count = Counter(nums)
         return max((count[x] + count[x + 1] for x in count if x + 1 in count), default=0)`
 },
+{
+  id: 'hm-81',
+  title: 'Valid Sudoku',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/valid-sudoku/',
+  description: 'Check whether the filled cells of a 9 x 9 Sudoku board follow the row, column and box rules.',
+  language: 'python',
+  solution: `class Solution:
+    def isValidSudoku(self, board: List[List[str]]) -> bool:
+        seen = set()
+        for r in range(9):
+            for c in range(9):
+                value = board[r][c]
+                if value == '.':
+                    continue
+                keys = {('row', r, value), ('col', c, value), ('box', r // 3, c // 3, value)}
+                if keys & seen:
+                    return False
+                seen |= keys
+        return True`
+},
     ]
 };
