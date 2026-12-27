@@ -1478,5 +1478,18 @@ export const hashMapTopic: Topic = {
         count = Counter(words)
         return sorted(count, key=lambda w: (-count[w], w))[:k]`
 },
+{
+  id: 'hm-80',
+  title: 'Longest Harmonious Subsequence',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/longest-harmonious-subsequence/',
+  description: 'Find the longest subsequence whose maximum and minimum values differ by exactly 1.',
+  language: 'python',
+  solution: `class Solution:
+    def findLHS(self, nums: List[int]) -> int:
+        from collections import Counter
+        count = Counter(nums)
+        return max((count[x] + count[x + 1] for x in count if x + 1 in count), default=0)`
+},
     ]
 };
