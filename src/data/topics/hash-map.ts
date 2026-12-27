@@ -1566,5 +1566,16 @@ export const hashMapTopic: Topic = {
     def distributeCandies(self, candyType: List[int]) -> int:
         return min(len(set(candyType)), len(candyType) // 2)`
 },
+{
+  id: 'hm-86',
+  title: 'Check if the Sentence Is Pangram',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/check-if-the-sentence-is-pangram/',
+  description: 'Return true if the sentence contains every letter of the English alphabet.',
+  language: 'python',
+  solution: `class Solution:
+    def checkIfPangram(self, sentence: str) -> bool:
+        return len(set(sentence)) == 26`
+},
     ]
 };
