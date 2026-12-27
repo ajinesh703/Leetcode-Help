@@ -1362,5 +1362,20 @@ export const hashMapTopic: Topic = {
                 length = min(length, span)
         return length`
 },
+{
+  id: 'hm-72',
+  title: 'Most Common Word',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/most-common-word/',
+  description: 'Return the most frequent word in a paragraph that is not in the banned list.',
+  language: 'python',
+  solution: `class Solution:
+    def mostCommonWord(self, paragraph: str, banned: List[str]) -> str:
+        import re
+        from collections import Counter
+        words = re.findall('[a-z]+', paragraph.lower())
+        blocked = set(banned)
+        return Counter(w for w in words if w not in blocked).most_common(1)[0][0]`
+},
     ]
 };
