@@ -1341,5 +1341,26 @@ export const hashMapTopic: Topic = {
         best = min(sums.values())
         return [name for name, total in sums.items() if total == best]`
 },
+{
+  id: 'hm-71',
+  title: 'Degree of an Array',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/degree-of-an-array/',
+  description: 'Find the length of the shortest subarray that has the same degree as the whole array.',
+  language: 'python',
+  solution: `class Solution:
+    def findShortestSubArray(self, nums: List[int]) -> int:
+        first, count = {}, {}
+        degree = length = 0
+        for i, num in enumerate(nums):
+            first.setdefault(num, i)
+            count[num] = count.get(num, 0) + 1
+            span = i - first[num] + 1
+            if count[num] > degree:
+                degree, length = count[num], span
+            elif count[num] == degree:
+                length = min(length, span)
+        return length`
+},
     ]
 };
