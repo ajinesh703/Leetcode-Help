@@ -1512,5 +1512,36 @@ export const hashMapTopic: Topic = {
                 seen |= keys
         return True`
 },
+{
+  id: 'hm-82',
+  title: 'Roman to Integer',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/roman-to-integer/',
+  description: 'Given a roman numeral string, convert it to an integer.',
+  language: 'python',
+  solution: `class Solution:
+    def romanToInt(self, s: str) -> int:
+        values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}
+        total = 0
+        for i, char in enumerate(s):
+            if i + 1 < len(s) and values[char] < values[s[i + 1]]:
+                total -= values[char]
+            else:
+                total += values[char]
+        return total`
+},
+{
+  id: 'hm-83',
+  title: 'Maximum Number of Balloons',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/maximum-number-of-balloons/',
+  description: 'Return how many times the word "balloon" can be formed from the letters of a string.',
+  language: 'python',
+  solution: `class Solution:
+    def maxNumberOfBalloons(self, text: str) -> int:
+        from collections import Counter
+        count = Counter(text)
+        return min(count[c] // need for c, need in Counter('balloon').items())`
+},
     ]
 };
