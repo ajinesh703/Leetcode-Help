@@ -1577,5 +1577,17 @@ export const hashMapTopic: Topic = {
     def checkIfPangram(self, sentence: str) -> bool:
         return len(set(sentence)) == 26`
 },
+{
+  id: 'hm-87',
+  title: 'Destination City',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/destination-city/',
+  description: 'Given a list of travel paths, return the city that has no outgoing path.',
+  language: 'python',
+  solution: `class Solution:
+    def destCity(self, paths: List[List[str]]) -> str:
+        starts = {a for a, _ in paths}
+        return next(b for _, b in paths if b not in starts)`
+},
     ]
 };
