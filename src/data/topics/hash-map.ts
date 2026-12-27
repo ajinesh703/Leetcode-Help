@@ -1405,5 +1405,18 @@ export const hashMapTopic: Topic = {
             losses[loser] = losses.get(loser, 0) + 1
         return [sorted(p for p, n in losses.items() if n == target) for target in (0, 1)]`
 },
+{
+  id: 'hm-75',
+  title: 'Determine if Two Strings Are Close',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/determine-if-two-strings-are-close/',
+  description: 'Check whether one string can be turned into the other by swapping characters or exchanging their frequencies.',
+  language: 'python',
+  solution: `class Solution:
+    def closeStrings(self, word1: str, word2: str) -> bool:
+        from collections import Counter
+        a, b = Counter(word1), Counter(word2)
+        return a.keys() == b.keys() and sorted(a.values()) == sorted(b.values())`
+},
     ]
 };
