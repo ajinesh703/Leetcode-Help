@@ -1431,5 +1431,22 @@ export const hashMapTopic: Topic = {
         rows = Counter(tuple(row) for row in grid)
         return sum(rows[column] for column in zip(*grid))`
 },
+{
+  id: 'hm-77',
+  title: 'Brick Wall',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/brick-wall/',
+  description: 'Draw a vertical line through a brick wall so that it crosses the fewest bricks.',
+  language: 'python',
+  solution: `class Solution:
+    def leastBricks(self, wall: List[List[int]]) -> int:
+        edges = {}
+        for row in wall:
+            position = 0
+            for brick in row[:-1]:
+                position += brick
+                edges[position] = edges.get(position, 0) + 1
+        return len(wall) - max(edges.values(), default=0)`
+},
     ]
 };
