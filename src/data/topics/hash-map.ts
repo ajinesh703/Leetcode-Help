@@ -1609,5 +1609,22 @@ export const hashMapTopic: Topic = {
             visited.add((x, y))
         return False`
 },
+{
+  id: 'hm-89',
+  title: 'Continuous Subarray Sum',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/continuous-subarray-sum/',
+  description: 'Return true if there is a subarray of length at least 2 whose sum is a multiple of k.',
+  language: 'python',
+  solution: `class Solution:
+    def checkSubarraySum(self, nums: List[int], k: int) -> bool:
+        first_index = {0: -1}
+        total = 0
+        for i, num in enumerate(nums):
+            total = (total + num) % k
+            if i - first_index.setdefault(total, i) >= 2:
+                return True
+        return False`
+},
     ]
 };
