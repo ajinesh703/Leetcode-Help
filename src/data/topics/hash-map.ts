@@ -1626,5 +1626,24 @@ export const hashMapTopic: Topic = {
                 return True
         return False`
 },
+{
+  id: 'hm-90',
+  title: 'Longest Repeating Character Replacement',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/longest-repeating-character-replacement/',
+  description: 'Find the longest substring of one repeated letter you can get by replacing at most k characters.',
+  language: 'python',
+  solution: `class Solution:
+    def characterReplacement(self, s: str, k: int) -> int:
+        count = {}
+        left = top = 0
+        for right, char in enumerate(s):
+            count[char] = count.get(char, 0) + 1
+            top = max(top, count[char])
+            if right - left + 1 - top > k:
+                count[s[left]] -= 1
+                left += 1
+        return len(s) - left`
+},
     ]
 };
