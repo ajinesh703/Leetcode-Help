@@ -1418,5 +1418,18 @@ export const hashMapTopic: Topic = {
         a, b = Counter(word1), Counter(word2)
         return a.keys() == b.keys() and sorted(a.values()) == sorted(b.values())`
 },
+{
+  id: 'hm-76',
+  title: 'Equal Row and Column Pairs',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/equal-row-and-column-pairs/',
+  description: 'Count the pairs of a row and a column that contain the same elements in the same order.',
+  language: 'python',
+  solution: `class Solution:
+    def equalPairs(self, grid: List[List[int]]) -> int:
+        from collections import Counter
+        rows = Counter(tuple(row) for row in grid)
+        return sum(rows[column] for column in zip(*grid))`
+},
     ]
 };
