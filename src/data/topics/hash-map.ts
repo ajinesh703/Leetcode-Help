@@ -1555,5 +1555,16 @@ export const hashMapTopic: Topic = {
         from collections import Counter
         return max((x for x, n in Counter(arr).items() if x == n), default=-1)`
 },
+{
+  id: 'hm-85',
+  title: 'Distribute Candies',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/distribute-candies/',
+  description: 'Return the maximum number of candy types you can eat if you may eat only half of the candies.',
+  language: 'python',
+  solution: `class Solution:
+    def distributeCandies(self, candyType: List[int]) -> int:
+        return min(len(set(candyType)), len(candyType) // 2)`
+},
     ]
 };
