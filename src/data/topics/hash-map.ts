@@ -1589,5 +1589,25 @@ export const hashMapTopic: Topic = {
         starts = {a for a, _ in paths}
         return next(b for _, b in paths if b not in starts)`
 },
+{
+  id: 'hm-88',
+  title: 'Path Crossing',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/path-crossing/',
+  description: 'Given a path of N, S, E and W moves, return true if it visits any point more than once.',
+  language: 'python',
+  solution: `class Solution:
+    def isPathCrossing(self, path: str) -> bool:
+        moves = {'N': (0, 1), 'S': (0, -1), 'E': (1, 0), 'W': (-1, 0)}
+        x = y = 0
+        visited = {(0, 0)}
+        for step in path:
+            dx, dy = moves[step]
+            x, y = x + dx, y + dy
+            if (x, y) in visited:
+                return True
+            visited.add((x, y))
+        return False`
+},
     ]
 };
