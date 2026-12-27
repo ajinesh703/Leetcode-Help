@@ -1543,5 +1543,17 @@ export const hashMapTopic: Topic = {
         count = Counter(text)
         return min(count[c] // need for c, need in Counter('balloon').items())`
 },
+{
+  id: 'hm-84',
+  title: 'Find Lucky Integer in an Array',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/find-lucky-integer-in-an-array/',
+  description: 'Return the largest integer whose frequency equals its value, or -1 if there is none.',
+  language: 'python',
+  solution: `class Solution:
+    def findLucky(self, arr: List[int]) -> int:
+        from collections import Counter
+        return max((x for x, n in Counter(arr).items() if x == n), default=-1)`
+},
     ]
 };
