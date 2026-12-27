@@ -1377,5 +1377,18 @@ export const hashMapTopic: Topic = {
         blocked = set(banned)
         return Counter(w for w in words if w not in blocked).most_common(1)[0][0]`
 },
+{
+  id: 'hm-73',
+  title: 'Uncommon Words from Two Sentences',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/uncommon-words-from-two-sentences/',
+  description: 'Return the words that appear exactly once across the two sentences.',
+  language: 'python',
+  solution: `class Solution:
+    def uncommonFromSentences(self, s1: str, s2: str) -> List[str]:
+        from collections import Counter
+        count = Counter(s1.split() + s2.split())
+        return [word for word, freq in count.items() if freq == 1]`
+},
     ]
 };
