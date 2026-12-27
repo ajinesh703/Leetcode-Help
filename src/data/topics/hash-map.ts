@@ -1465,5 +1465,18 @@ export const hashMapTopic: Topic = {
             seen.add(part)
         return list(repeated)`
 },
+{
+  id: 'hm-79',
+  title: 'Top K Frequent Words',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/top-k-frequent-words/',
+  description: 'Return the k most frequent words, ordering ties alphabetically.',
+  language: 'python',
+  solution: `class Solution:
+    def topKFrequent(self, words: List[str], k: int) -> List[str]:
+        from collections import Counter
+        count = Counter(words)
+        return sorted(count, key=lambda w: (-count[w], w))[:k]`
+},
     ]
 };
