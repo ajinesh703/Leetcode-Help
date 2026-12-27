@@ -1390,5 +1390,20 @@ export const hashMapTopic: Topic = {
         count = Counter(s1.split() + s2.split())
         return [word for word, freq in count.items() if freq == 1]`
 },
+{
+  id: 'hm-74',
+  title: 'Find Players With Zero or One Losses',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/find-players-with-zero-or-one-losses/',
+  description: 'Given match results, return the players with no losses and those with exactly one loss, both sorted.',
+  language: 'python',
+  solution: `class Solution:
+    def findWinners(self, matches: List[List[int]]) -> List[List[int]]:
+        losses = {}
+        for winner, loser in matches:
+            losses.setdefault(winner, 0)
+            losses[loser] = losses.get(loser, 0) + 1
+        return [sorted(p for p, n in losses.items() if n == target) for target in (0, 1)]`
+},
     ]
 };
