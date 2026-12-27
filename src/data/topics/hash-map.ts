@@ -1448,5 +1448,22 @@ export const hashMapTopic: Topic = {
                 edges[position] = edges.get(position, 0) + 1
         return len(wall) - max(edges.values(), default=0)`
 },
+{
+  id: 'hm-78',
+  title: 'Repeated DNA Sequences',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/repeated-dna-sequences/',
+  description: 'Return all 10-letter sequences that occur more than once in a DNA string.',
+  language: 'python',
+  solution: `class Solution:
+    def findRepeatedDnaSequences(self, s: str) -> List[str]:
+        seen, repeated = set(), set()
+        for i in range(len(s) - 9):
+            part = s[i:i + 10]
+            if part in seen:
+                repeated.add(part)
+            seen.add(part)
+        return list(repeated)`
+},
     ]
 };
