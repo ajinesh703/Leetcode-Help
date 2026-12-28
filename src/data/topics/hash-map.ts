@@ -1710,5 +1710,21 @@ export const hashMapTopic: Topic = {
         values = set(nums)
         return sum(x + diff in values and x + 2 * diff in values for x in nums)`
 },
+{
+  id: 'hm-95',
+  title: 'Count Number of Pairs With Absolute Difference K',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/count-number-of-pairs-with-absolute-difference-k/',
+  description: 'Count the pairs whose absolute difference equals k.',
+  language: 'python',
+  solution: `class Solution:
+    def countKDifference(self, nums: List[int], k: int) -> int:
+        seen = {}
+        pairs = 0
+        for num in nums:
+            pairs += seen.get(num - k, 0) + seen.get(num + k, 0)
+            seen[num] = seen.get(num, 0) + 1
+        return pairs`
+},
     ]
 };
