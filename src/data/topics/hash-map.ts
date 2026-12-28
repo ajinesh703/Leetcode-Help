@@ -1665,5 +1665,17 @@ export const hashMapTopic: Topic = {
             window[s2[i - size]] -= 1
         return window == need`
 },
+{
+  id: 'hm-92',
+  title: 'Missing Number',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/missing-number/',
+  description: 'Given n distinct numbers in the range 0 to n, return the missing one.',
+  language: 'python',
+  solution: `class Solution:
+    def missingNumber(self, nums: List[int]) -> int:
+        n = len(nums)
+        return n * (n + 1) // 2 - sum(nums)`
+},
     ]
 };
