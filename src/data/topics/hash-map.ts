@@ -1698,5 +1698,17 @@ export const hashMapTopic: Topic = {
             fast = nums[fast]
         return slow`
 },
+{
+  id: 'hm-94',
+  title: 'Number of Arithmetic Triplets',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/number-of-arithmetic-triplets/',
+  description: 'Count triplets in a strictly increasing array where consecutive differences equal diff.',
+  language: 'python',
+  solution: `class Solution:
+    def arithmeticTriplets(self, nums: List[int], diff: int) -> int:
+        values = set(nums)
+        return sum(x + diff in values and x + 2 * diff in values for x in nums)`
+},
     ]
 };
