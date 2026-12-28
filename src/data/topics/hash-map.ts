@@ -21,7 +21,8 @@ export const hashMapTopic: Topic = {
             complement = target - num
             if complement in hashmap:
                 return [hashmap[complement], i]
-            hashmap[num] = i`
+            hashmap[num] = i`,
+    companies: ['Amazon', 'Google', 'Microsoft', 'Meta', 'Apple'],
       },
       {
         id: 'hm-2',
@@ -1644,6 +1645,37 @@ export const hashMapTopic: Topic = {
                 count[s[left]] -= 1
                 left += 1
         return len(s) - left`
+},
+{
+  id: 'hm-91',
+  title: 'Permutation in String',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/permutation-in-string/',
+  description: 'Return true if s2 contains a permutation of s1 as a substring.',
+  language: 'python',
+  solution: `class Solution:
+    def checkInclusion(self, s1: str, s2: str) -> bool:
+        from collections import Counter
+        need, size = Counter(s1), len(s1)
+        window = Counter(s2[:size])
+        for i in range(size, len(s2)):
+            if window == need:
+                return True
+            window[s2[i]] += 1
+            window[s2[i - size]] -= 1
+        return window == need`
+},
+{
+  id: 'hm-92',
+  title: 'Missing Number',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/missing-number/',
+  description: 'Given n distinct numbers in the range 0 to n, return the missing one.',
+  language: 'python',
+  solution: `class Solution:
+    def missingNumber(self, nums: List[int]) -> int:
+        n = len(nums)
+        return n * (n + 1) // 2 - sum(nums)`
 },
     ]
 };
