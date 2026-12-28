@@ -1752,5 +1752,18 @@ export const hashMapTopic: Topic = {
         distinct = [s for s in arr if count[s] == 1]
         return distinct[k - 1] if k <= len(distinct) else ''`
 },
+{
+  id: 'hm-98',
+  title: 'Count Common Words With One Occurrence',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/count-common-words-with-one-occurrence/',
+  description: 'Count the strings that appear exactly once in each of two arrays.',
+  language: 'python',
+  solution: `class Solution:
+    def countWords(self, words1: List[str], words2: List[str]) -> int:
+        from collections import Counter
+        a, b = Counter(words1), Counter(words2)
+        return sum(a[w] == 1 and b[w] == 1 for w in a)`
+},
     ]
 };
