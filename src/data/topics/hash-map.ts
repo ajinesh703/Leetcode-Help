@@ -1738,5 +1738,19 @@ export const hashMapTopic: Topic = {
         from collections import Counter
         return sum(x for x, n in Counter(nums).items() if n == 1)`
 },
+{
+  id: 'hm-97',
+  title: 'Kth Distinct String in an Array',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/kth-distinct-string-in-an-array/',
+  description: 'Return the kth string that appears only once, or an empty string.',
+  language: 'python',
+  solution: `class Solution:
+    def kthDistinct(self, arr: List[str], k: int) -> str:
+        from collections import Counter
+        count = Counter(arr)
+        distinct = [s for s in arr if count[s] == 1]
+        return distinct[k - 1] if k <= len(distinct) else ''`
+},
     ]
 };
