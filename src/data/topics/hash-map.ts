@@ -1677,5 +1677,26 @@ export const hashMapTopic: Topic = {
         n = len(nums)
         return n * (n + 1) // 2 - sum(nums)`
 },
+{
+  id: 'hm-93',
+  title: 'Find the Duplicate Number',
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/find-the-duplicate-number/',
+  description: 'Find the repeated number without modifying the array and using constant extra space.',
+  language: 'python',
+  solution: `class Solution:
+    def findDuplicate(self, nums: List[int]) -> int:
+        slow = fast = 0
+        while True:
+            slow = nums[slow]
+            fast = nums[nums[fast]]
+            if slow == fast:
+                break
+        slow = 0
+        while slow != fast:
+            slow = nums[slow]
+            fast = nums[fast]
+        return slow`
+},
     ]
 };
