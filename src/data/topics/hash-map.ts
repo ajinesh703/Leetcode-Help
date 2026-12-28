@@ -1777,5 +1777,19 @@ export const hashMapTopic: Topic = {
         a, b = set(nums1), set(nums2)
         return [list(a - b), list(b - a)]`
 },
+{
+  id: 'hm-100',
+  title: 'Rings and Rods',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/rings-and-rods/',
+  description: 'Count the rods that hold rings of all three colors.',
+  language: 'python',
+  solution: `class Solution:
+    def countPoints(self, rings: str) -> int:
+        rods = {}
+        for i in range(0, len(rings), 2):
+            rods.setdefault(rings[i + 1], set()).add(rings[i])
+        return sum(len(colors) == 3 for colors in rods.values())`
+},
     ]
 };
