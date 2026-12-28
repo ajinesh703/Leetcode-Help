@@ -1765,5 +1765,17 @@ export const hashMapTopic: Topic = {
         a, b = Counter(words1), Counter(words2)
         return sum(a[w] == 1 and b[w] == 1 for w in a)`
 },
+{
+  id: 'hm-99',
+  title: 'Find the Difference of Two Arrays',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/find-the-difference-of-two-arrays/',
+  description: 'Return the distinct values found in only one of the two arrays, as two lists.',
+  language: 'python',
+  solution: `class Solution:
+    def findDifference(self, nums1: List[int], nums2: List[int]) -> List[List[int]]:
+        a, b = set(nums1), set(nums2)
+        return [list(a - b), list(b - a)]`
+},
     ]
 };
