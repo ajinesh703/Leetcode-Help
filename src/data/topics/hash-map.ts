@@ -1726,5 +1726,17 @@ export const hashMapTopic: Topic = {
             seen[num] = seen.get(num, 0) + 1
         return pairs`
 },
+{
+  id: 'hm-96',
+  title: 'Sum of Unique Elements',
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/sum-of-unique-elements/',
+  description: 'Return the sum of the elements that appear exactly once.',
+  language: 'python',
+  solution: `class Solution:
+    def sumOfUnique(self, nums: List[int]) -> int:
+        from collections import Counter
+        return sum(x for x, n in Counter(nums).items() if n == 1)`
+},
     ]
 };
