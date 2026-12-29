@@ -1920,5 +1920,24 @@ export const hashMapTopic: Topic = {
                  '-. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..').split()
         return len({''.join(codes[ord(c) - 97] for c in w) for w in words})`
 },
+{
+  id: 'hm-103',
+  title: 'Subdomain Visit Count',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/subdomain-visit-count/',
+  description: 'Given visit counts for domains, return the total count for every subdomain.',
+  language: 'python',
+  solution: `class Solution:
+    def subdomainVisits(self, cpdomains: List[str]) -> List[str]:
+        total = {}
+        for item in cpdomains:
+            count, domain = item.split()
+            parts = domain.split('.')
+            for i in range(len(parts)):
+                name = '.'.join(parts[i:])
+                total[name] = total.get(name, 0) + int(count)
+        return [f'{n} {d}' for d, n in total.items()]`
+},
     ]
 };
