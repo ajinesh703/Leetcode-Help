@@ -1987,5 +1987,21 @@ export const hashMapTopic: Topic = {
         rank = {c: i for i, c in enumerate(order)}
         return ''.join(sorted(s, key=lambda c: rank.get(c, len(order))))`
 },
+{
+  id: 'hm-107',
+  title: 'Rabbits in Forest',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/rabbits-in-forest/',
+  description: 'Find the minimum number of rabbits consistent with the answers given.',
+  language: 'python',
+  solution: `class Solution:
+    def numRabbits(self, answers: List[int]) -> int:
+        from collections import Counter
+        total = 0
+        for x, n in Counter(answers).items():
+            total += (n + x) // (x + 1) * (x + 1)
+        return total`
+},
     ]
 };
