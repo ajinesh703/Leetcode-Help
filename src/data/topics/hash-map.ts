@@ -1906,5 +1906,19 @@ export const hashMapTopic: Topic = {
                 table[char] = chr(ord('a') + len(table) - 1)
         return ''.join(table[c] for c in message)`
 },
+{
+  id: 'hm-102',
+  title: 'Unique Morse Code Words',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/unique-morse-code-words/',
+  description: 'Count the different Morse code transformations among the words.',
+  language: 'python',
+  solution: `class Solution:
+    def uniqueMorseRepresentations(self, words: List[str]) -> int:
+        codes = ('.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- '
+                 '-. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..').split()
+        return len({''.join(codes[ord(c) - 97] for c in w) for w in words})`
+},
     ]
 };
