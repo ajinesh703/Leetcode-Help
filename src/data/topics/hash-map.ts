@@ -1958,5 +1958,21 @@ export const hashMapTopic: Topic = {
     def decode(self, shortUrl: str) -> str:
         return self.urls[int(shortUrl.split('/')[-1])]`
 },
+{
+  id: 'hm-105',
+  title: 'Find and Replace Pattern',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/find-and-replace-pattern/',
+  description: 'Return the words that match the pattern under a one to one letter mapping.',
+  language: 'python',
+  solution: `class Solution:
+    def findAndReplacePattern(self, words: List[str], pattern: str) -> List[str]:
+        def shape(word):
+            seen = {}
+            return [seen.setdefault(c, len(seen)) for c in word]
+        target = shape(pattern)
+        return [w for w in words if shape(w) == target]`
+},
     ]
 };
