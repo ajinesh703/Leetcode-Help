@@ -1890,5 +1890,21 @@ export const hashMapTopic: Topic = {
             rods.setdefault(rings[i + 1], set()).add(rings[i])
         return sum(len(colors) == 3 for colors in rods.values())`
 },
+{
+  id: 'hm-101',
+  title: 'Decode the Message',
+  companies: ['Amazon'],
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/decode-the-message/',
+  description: 'Decode a message using a substitution table built from the key string.',
+  language: 'python',
+  solution: `class Solution:
+    def decodeMessage(self, key: str, message: str) -> str:
+        table = {' ': ' '}
+        for char in key:
+            if char not in table:
+                table[char] = chr(ord('a') + len(table) - 1)
+        return ''.join(table[c] for c in message)`
+},
     ]
 };
