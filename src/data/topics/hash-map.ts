@@ -27,6 +27,7 @@ export const hashMapTopic: Topic = {
       {
         id: 'hm-2',
         title: 'LRU Cache',
+        companies: ['Amazon', 'Microsoft', 'Meta', 'Google', 'Bloomberg'],
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/lru-cache/',
         description: 'Design a data structure that follows the constraints of a Least Recently Used (LRU) cache.',
@@ -53,6 +54,7 @@ export const hashMapTopic: Topic = {
       {
         id: 'hm-3',
         title: 'Top K Frequent Elements',
+        companies: ['Amazon', 'Meta', 'Google', 'Uber'],
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/top-k-frequent-elements/',
         description: 'Given an integer array nums and an integer k, return the k most frequent elements.',
@@ -66,6 +68,7 @@ export const hashMapTopic: Topic = {
       {
   id: 'hm-4',
   title: 'Valid Parentheses',
+  companies: ['Amazon', 'Microsoft', 'Meta', 'Google', 'Bloomberg'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/valid-parentheses/',
   description: 'Given a string s containing just the characters "(", ")", "{", "}", "[" and "]", determine if the input string is valid.',
@@ -86,6 +89,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-5',
   title: 'Best Time to Buy and Sell Stock',
+  companies: ['Amazon', 'Microsoft', 'Meta', 'Google', 'Bloomberg'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/best-time-to-buy-and-sell-stock/',
   description: 'Given an array prices where prices[i] is the price of a stock on the ith day, return the maximum profit you can achieve.',
@@ -104,6 +108,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-6',
   title: 'Maximum Subarray',
+  companies: ['Amazon', 'Microsoft', 'Google', 'Apple'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/maximum-subarray/',
   description: 'Given an integer array nums, find the subarray with the largest sum, and return its sum.',
@@ -120,6 +125,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-7',
   title: 'Climbing Stairs',
+  companies: ['Amazon', 'Google', 'Adobe', 'Apple'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/climbing-stairs/',
   description: 'You are climbing a staircase. It takes n steps to reach the top. Each time you can climb 1 or 2 steps. In how many distinct ways can you climb to the top?',
@@ -136,6 +142,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-8',
   title: 'Product of Array Except Self',
+  companies: ['Amazon', 'Meta', 'Microsoft', 'Apple'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/product-of-array-except-self/',
   description: 'Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i].',
@@ -157,6 +164,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-9',
   title: 'Merge Two Sorted Lists',
+  companies: ['Amazon', 'Microsoft', 'Meta', 'Apple'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/merge-two-sorted-lists/',
   description: 'Merge two sorted linked lists and return it as a sorted list. The list should be made by splicing together the nodes of the first two lists.',
@@ -179,6 +187,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-10',
   title: 'Number of Islands',
+  companies: ['Amazon', 'Google', 'Microsoft', 'Meta', 'Bloomberg'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/number-of-islands/',
   description: 'Given an m x n 2D binary grid which represents a map of "1"s (land) and "0"s (water), return the number of islands.',
@@ -204,6 +213,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-11',
   title: 'Binary Search',
+  companies: ['Google', 'Microsoft', 'Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/binary-search/',
   description: 'Given an array of integers nums which is sorted in ascending order, and an integer target, write a function to search target in nums. Return the index if found, else return -1.',
@@ -224,6 +234,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-12',
   title: 'Reverse Linked List',
+  companies: ['Amazon', 'Microsoft', 'Apple', 'Meta'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/reverse-linked-list/',
   description: 'Given the head of a singly linked list, reverse the list, and return the reversed list.',
@@ -242,6 +253,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-13',
   title: 'Longest Substring Without Repeating Characters',
+  companies: ['Amazon', 'Google', 'Microsoft', 'Bloomberg', 'Adobe'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/longest-substring-without-repeating-characters/',
   description: 'Given a string s, find the length of the longest substring without repeating characters.',
@@ -262,6 +274,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-14',
   title: '3Sum',
+  companies: ['Amazon', 'Meta', 'Microsoft', 'Google'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/3sum/',
   description: 'Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, j != k, and nums[i] + nums[j] + nums[k] == 0.',
@@ -293,6 +306,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-15',
   title: 'Word Search',
+  companies: ['Amazon', 'Microsoft', 'Bloomberg'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/word-search/',
   description: 'Given an m x n grid of characters board and a string word, return true if word exists in the grid. The word can be constructed from letters of sequentially adjacent cells.',
@@ -320,6 +334,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-16',
   title: 'Coin Change',
+  companies: ['Amazon', 'Google', 'Microsoft', 'Uber'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/coin-change/',
   description: 'Given an array of coins and a total amount, return the fewest number of coins needed to make up that amount. Return -1 if it cannot be achieved.',
@@ -336,6 +351,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-17',
   title: 'Rotate Image',
+  companies: ['Amazon', 'Microsoft', 'Apple'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/rotate-image/',
   description: 'Given an n x n 2D matrix representing an image, rotate the image by 90 degrees clockwise in-place.',
@@ -354,6 +370,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-18',
   title: 'Lowest Common Ancestor of a Binary Search Tree',
+  companies: ['Amazon', 'Meta', 'Microsoft'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/',
   description: 'Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes p and q in the BST.',
@@ -371,6 +388,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-19',
   title: 'Find Minimum in Rotated Sorted Array',
+  companies: ['Amazon', 'Microsoft'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/',
   description: 'Given the sorted rotated array nums of unique elements, return the minimum element of this array.',
@@ -389,6 +407,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-20',
   title: 'Container With Most Water',
+  companies: ['Amazon', 'Google', 'Meta', 'Bloomberg'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/container-with-most-water/',
   description: 'Given n non-negative integers where each represents a point at coordinate (i, ai), find two lines that together with the x-axis forms a container that holds the most water.',
@@ -409,6 +428,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-21',
   title: 'Subsets',
+  companies: ['Meta', 'Amazon', 'Bloomberg'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/subsets/',
   description: 'Given an integer array nums of unique elements, return all possible subsets (the power set).',
@@ -428,6 +448,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-22',
   title: 'Linked List Cycle',
+  companies: ['Amazon', 'Microsoft', 'Bloomberg'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/linked-list-cycle/',
   description: 'Given head of a linked list, determine if the linked list has a cycle in it using Floyd\'s cycle detection algorithm.',
@@ -445,6 +466,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-23',
   title: 'Jump Game',
+  companies: ['Amazon', 'Google', 'Microsoft'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/jump-game/',
   description: 'Given an integer array nums where each element represents max jump length at that position, return true if you can reach the last index.',
@@ -461,6 +483,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-24',
   title: 'Daily Temperatures',
+  companies: ['Amazon', 'Google', 'Meta'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/daily-temperatures/',
   description: 'Given an array of integers temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature.',
@@ -479,6 +502,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-25',
   title: 'Longest Common Subsequence',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/longest-common-subsequence/',
   description: 'Given two strings text1 and text2, return the length of their longest common subsequence. If there is no common subsequence, return 0.',
@@ -498,6 +522,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-26',
   title: 'Course Schedule',
+  companies: ['Amazon', 'Microsoft', 'Google', 'Uber'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/course-schedule/',
   description: 'Given numCourses and prerequisites array, return true if you can finish all courses. This is essentially cycle detection in a directed graph.',
@@ -528,6 +553,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-27',
   title: 'House Robber',
+  companies: ['Amazon', 'Google', 'Microsoft'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/house-robber/',
   description: 'Given an integer array nums representing the amount of money of each house, return the maximum amount you can rob without alerting the police (no two adjacent houses).',
@@ -546,6 +572,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-28',
   title: 'Spiral Matrix',
+  companies: ['Amazon', 'Microsoft', 'Apple', 'Google'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/spiral-matrix/',
   description: 'Given an m x n matrix, return all elements of the matrix in spiral order.',
@@ -574,6 +601,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-29',
   title: 'Trapping Rain Water',
+  companies: ['Amazon', 'Google', 'Microsoft', 'Meta', 'Bloomberg'],
   difficulty: 'Hard',
   leetcodeUrl: 'https://leetcode.com/problems/trapping-rain-water/',
   description: 'Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining.',
@@ -601,6 +629,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-30',
   title: 'Serialize and Deserialize Binary Tree',
+  companies: ['Amazon', 'Meta', 'Google', 'Microsoft', 'Uber'],
   difficulty: 'Hard',
   leetcodeUrl: 'https://leetcode.com/problems/serialize-and-deserialize-binary-tree/',
   description: 'Design an algorithm to serialize and deserialize a binary tree. Serialization is converting a tree to a string, deserialization is the reverse.',
@@ -645,6 +674,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-31',
   title: 'Median of Two Sorted Arrays',
+  companies: ['Amazon', 'Google', 'Microsoft', 'Apple'],
   difficulty: 'Hard',
   leetcodeUrl: 'https://leetcode.com/problems/median-of-two-sorted-arrays/',
   description: 'Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays. The overall run time complexity should be O(log (m+n)).',
@@ -674,6 +704,7 @@ export const hashMapTopic: Topic = {
 },{
   id: 'hm-32',
   title: 'Palindrome Linked List',
+  companies: ['Amazon', 'Meta', 'Microsoft'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/palindrome-linked-list/',
   description: 'Given the head of a singly linked list, return true if it is a palindrome or false otherwise. Must solve in O(n) time and O(1) space.',
@@ -701,6 +732,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-33',
   title: 'Maximum Product Subarray',
+  companies: ['Amazon', 'Google', 'Microsoft'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/maximum-product-subarray/',
   description: 'Given an integer array nums, find a subarray that has the largest product, and return the product.',
@@ -720,6 +752,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-34',
   title: 'Generate Parentheses',
+  companies: ['Amazon', 'Google', 'Meta', 'Uber'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/generate-parentheses/',
   description: 'Given n pairs of parentheses, write a function to generate all combinations of well-formed parentheses.',
@@ -741,6 +774,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-35',
   title: 'Decode Ways',
+  companies: ['Meta', 'Amazon', 'Microsoft'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/decode-ways/',
   description: 'Given a string s containing only digits, return the number of ways to decode it. A → 1, B → 2, ..., Z → 26.',
@@ -765,6 +799,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-36',
   title: 'Pacific Atlantic Water Flow',
+  companies: ['Google', 'Amazon'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/pacific-atlantic-water-flow/',
   description: 'Given an m x n matrix of heights, return a list of grid coordinates where water can flow to both the Pacific and Atlantic oceans.',
@@ -792,6 +827,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-37',
   title: 'Contains Duplicate',
+  companies: ['Amazon', 'Apple', 'Adobe'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/contains-duplicate/',
   description: 'Given an integer array nums, return true if any value appears at least twice.',
@@ -808,6 +844,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-38',
   title: 'Valid Anagram',
+  companies: ['Amazon', 'Bloomberg', 'Uber'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/valid-anagram/',
   description: 'Given two strings s and t, return true if t is an anagram of s.',
@@ -820,6 +857,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-39',
   title: 'Group Anagrams',
+  companies: ['Amazon', 'Meta', 'Google', 'Uber'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/group-anagrams/',
   description: 'Given an array of strings strs, group the anagrams together.',
@@ -835,6 +873,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-40',
   title: 'Longest Consecutive Sequence',
+  companies: ['Google', 'Amazon', 'Meta'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/longest-consecutive-sequence/',
   description: 'Given an unsorted array of integers, return the length of the longest consecutive sequence in O(n) time.',
@@ -854,6 +893,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-41',
   title: 'Subarray Sum Equals K',
+  companies: ['Meta', 'Google', 'Amazon'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/subarray-sum-equals-k/',
   description: 'Given an integer array nums and an integer k, return the number of subarrays whose sum equals k.',
@@ -871,6 +911,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-42',
   title: 'First Unique Character in a String',
+  companies: ['Amazon', 'Bloomberg', 'Microsoft'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/first-unique-character-in-a-string/',
   description: 'Given a string s, return the index of the first non-repeating character, or -1.',
@@ -887,6 +928,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-43',
   title: 'Isomorphic Strings',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/isomorphic-strings/',
   description: 'Given two strings s and t, determine if they are isomorphic.',
@@ -904,6 +946,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-44',
   title: 'Ransom Note',
+  companies: ['Amazon', 'Microsoft'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/ransom-note/',
   description: 'Return true if ransomNote can be constructed using the letters of magazine.',
@@ -916,6 +959,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-45',
   title: 'Intersection of Two Arrays',
+  companies: ['Meta', 'Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/intersection-of-two-arrays/',
   description: 'Given two integer arrays, return an array of their unique common elements.',
@@ -927,6 +971,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-46',
   title: 'Minimum Window Substring',
+  companies: ['Meta', 'Amazon', 'Google', 'Uber'],
   difficulty: 'Hard',
   leetcodeUrl: 'https://leetcode.com/problems/minimum-window-substring/',
   description: 'Given strings s and t, return the minimum window of s that contains every character of t, including duplicates.',
@@ -955,6 +1000,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-47',
   title: 'Happy Number',
+  companies: ['Google', 'Amazon', 'Apple'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/happy-number/',
   description: 'Determine if a number is happy by repeatedly replacing it with the sum of the squares of its digits until it becomes 1 or loops.',
@@ -970,6 +1016,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-48',
   title: 'Majority Element',
+  companies: ['Amazon', 'Google', 'Adobe'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/majority-element/',
   description: 'Given an array nums of size n, return the element that appears more than n / 2 times.',
@@ -982,6 +1029,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-49',
   title: 'Single Number',
+  companies: ['Amazon', 'Google', 'Apple'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/single-number/',
   description: 'Every element in the array appears twice except for one. Find that single one in O(n) time and O(1) space.',
@@ -996,6 +1044,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-50',
   title: 'Contains Duplicate II',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/contains-duplicate-ii/',
   description: 'Return true if there are two equal elements whose indices differ by at most k.',
@@ -1012,6 +1061,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-51',
   title: 'Word Pattern',
+  companies: ['Google', 'Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/word-pattern/',
   description: 'Given a pattern and a string s, check if s follows the same pattern.',
@@ -1026,6 +1076,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-52',
   title: '4Sum II',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/4sum-ii/',
   description: 'Given four integer arrays, count the tuples (i, j, k, l) whose elements add up to zero.',
@@ -1039,6 +1090,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-53',
   title: 'Find All Anagrams in a String',
+  companies: ['Meta', 'Amazon'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/find-all-anagrams-in-a-string/',
   description: 'Given strings s and p, return all start indices of anagrams of p in s.',
@@ -1062,6 +1114,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-54',
   title: 'Contiguous Array',
+  companies: ['Meta', 'Amazon'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/contiguous-array/',
   description: 'Given a binary array, return the length of the longest subarray with an equal number of 0s and 1s.',
@@ -1081,6 +1134,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-55',
   title: 'Jewels and Stones',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/jewels-and-stones/',
   description: 'Given the jewel types and the stones you have, count how many of your stones are jewels.',
@@ -1093,6 +1147,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-56',
   title: 'Subarray Sums Divisible by K',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/subarray-sums-divisible-by-k/',
   description: 'Given an integer array nums and an integer k, count the non-empty subarrays whose sum is divisible by k.',
@@ -1110,6 +1165,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-57',
   title: 'Find the Difference',
+  companies: ['Google', 'Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/find-the-difference/',
   description: 'String t is made by shuffling s and adding one more letter. Return the added letter.',
@@ -1122,6 +1178,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-58',
   title: 'Longest Palindrome',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/longest-palindrome/',
   description: 'Given a string s, return the length of the longest palindrome that can be built with its letters.',
@@ -1136,6 +1193,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-59',
   title: 'Sort Characters By Frequency',
+  companies: ['Amazon', 'Google', 'Bloomberg'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/sort-characters-by-frequency/',
   description: 'Given a string s, sort it in decreasing order based on the frequency of characters.',
@@ -1148,6 +1206,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-60',
   title: 'Unique Number of Occurrences',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/unique-number-of-occurrences/',
   description: 'Return true if the number of occurrences of each value in the array is unique.',
@@ -1161,6 +1220,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-61',
   title: 'Number of Good Pairs',
+  companies: ['Amazon', 'Google', 'Adobe'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/number-of-good-pairs/',
   description: 'Count the pairs (i, j) where nums[i] == nums[j] and i < j.',
@@ -1177,6 +1237,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-62',
   title: 'Find Common Characters',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/find-common-characters/',
   description: 'Return all characters that appear in every string of the array, including duplicates.',
@@ -1192,6 +1253,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-63',
   title: 'Design HashMap',
+  companies: ['Amazon', 'Microsoft', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/design-hashmap/',
   description: 'Design a HashMap without using any built-in hash table libraries.',
@@ -1222,6 +1284,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-64',
   title: 'Insert Delete GetRandom O(1)',
+  companies: ['Amazon', 'Meta', 'Google', 'Uber'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/insert-delete-getrandom-o1/',
   description: 'Design a set that supports insert, remove and getRandom in average O(1) time.',
@@ -1255,6 +1318,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-65',
   title: 'Copy List with Random Pointer',
+  companies: ['Amazon', 'Meta', 'Microsoft', 'Bloomberg'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/copy-list-with-random-pointer/',
   description: 'Make a deep copy of a linked list where each node also has a random pointer.',
@@ -1276,6 +1340,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-66',
   title: 'Max Number of K-Sum Pairs',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/max-number-of-k-sum-pairs/',
   description: 'Return the maximum number of operations that remove two numbers whose sum equals k.',
@@ -1295,6 +1360,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-67',
   title: 'Intersection of Two Arrays II',
+  companies: ['Amazon', 'Google', 'Meta'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/intersection-of-two-arrays-ii/',
   description: 'Return the common elements of two arrays, keeping duplicates as often as they appear in both.',
@@ -1307,6 +1373,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-68',
   title: 'Find All Numbers Disappeared in an Array',
+  companies: ['Google', 'Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/',
   description: 'Given n integers in the range 1 to n, return the numbers in that range that are missing.',
@@ -1319,6 +1386,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-69',
   title: 'Keyboard Row',
+  companies: ['Google', 'Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/keyboard-row/',
   description: 'Return the words that can be typed using letters from only one row of an American keyboard.',
@@ -1331,6 +1399,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-70',
   title: 'Minimum Index Sum of Two Lists',
+  companies: ['Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/minimum-index-sum-of-two-lists/',
   description: 'Return the common strings of two lists that have the smallest sum of indices.',
@@ -1345,6 +1414,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-71',
   title: 'Degree of an Array',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/degree-of-an-array/',
   description: 'Find the length of the shortest subarray that has the same degree as the whole array.',
@@ -1366,6 +1436,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-72',
   title: 'Most Common Word',
+  companies: ['Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/most-common-word/',
   description: 'Return the most frequent word in a paragraph that is not in the banned list.',
@@ -1381,6 +1452,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-73',
   title: 'Uncommon Words from Two Sentences',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/uncommon-words-from-two-sentences/',
   description: 'Return the words that appear exactly once across the two sentences.',
@@ -1394,6 +1466,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-74',
   title: 'Find Players With Zero or One Losses',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/find-players-with-zero-or-one-losses/',
   description: 'Given match results, return the players with no losses and those with exactly one loss, both sorted.',
@@ -1409,6 +1482,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-75',
   title: 'Determine if Two Strings Are Close',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/determine-if-two-strings-are-close/',
   description: 'Check whether one string can be turned into the other by swapping characters or exchanging their frequencies.',
@@ -1422,6 +1496,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-76',
   title: 'Equal Row and Column Pairs',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/equal-row-and-column-pairs/',
   description: 'Count the pairs of a row and a column that contain the same elements in the same order.',
@@ -1435,6 +1510,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-77',
   title: 'Brick Wall',
+  companies: ['Meta', 'Amazon'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/brick-wall/',
   description: 'Draw a vertical line through a brick wall so that it crosses the fewest bricks.',
@@ -1452,6 +1528,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-78',
   title: 'Repeated DNA Sequences',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/repeated-dna-sequences/',
   description: 'Return all 10-letter sequences that occur more than once in a DNA string.',
@@ -1469,6 +1546,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-79',
   title: 'Top K Frequent Words',
+  companies: ['Amazon', 'Bloomberg', 'Uber'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/top-k-frequent-words/',
   description: 'Return the k most frequent words, ordering ties alphabetically.',
@@ -1482,6 +1560,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-80',
   title: 'Longest Harmonious Subsequence',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/longest-harmonious-subsequence/',
   description: 'Find the longest subsequence whose maximum and minimum values differ by exactly 1.',
@@ -1495,6 +1574,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-81',
   title: 'Valid Sudoku',
+  companies: ['Amazon', 'Microsoft', 'Apple', 'Uber'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/valid-sudoku/',
   description: 'Check whether the filled cells of a 9 x 9 Sudoku board follow the row, column and box rules.',
@@ -1516,6 +1596,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-82',
   title: 'Roman to Integer',
+  companies: ['Amazon', 'Microsoft', 'Apple', 'Bloomberg'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/roman-to-integer/',
   description: 'Given a roman numeral string, convert it to an integer.',
@@ -1534,6 +1615,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-83',
   title: 'Maximum Number of Balloons',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/maximum-number-of-balloons/',
   description: 'Return how many times the word "balloon" can be formed from the letters of a string.',
@@ -1547,6 +1629,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-84',
   title: 'Find Lucky Integer in an Array',
+  companies: ['Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/find-lucky-integer-in-an-array/',
   description: 'Return the largest integer whose frequency equals its value, or -1 if there is none.',
@@ -1559,6 +1642,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-85',
   title: 'Distribute Candies',
+  companies: ['Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/distribute-candies/',
   description: 'Return the maximum number of candy types you can eat if you may eat only half of the candies.',
@@ -1570,6 +1654,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-86',
   title: 'Check if the Sentence Is Pangram',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/check-if-the-sentence-is-pangram/',
   description: 'Return true if the sentence contains every letter of the English alphabet.',
@@ -1581,6 +1666,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-87',
   title: 'Destination City',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/destination-city/',
   description: 'Given a list of travel paths, return the city that has no outgoing path.',
@@ -1593,6 +1679,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-88',
   title: 'Path Crossing',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/path-crossing/',
   description: 'Given a path of N, S, E and W moves, return true if it visits any point more than once.',
@@ -1613,6 +1700,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-89',
   title: 'Continuous Subarray Sum',
+  companies: ['Meta', 'Amazon'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/continuous-subarray-sum/',
   description: 'Return true if there is a subarray of length at least 2 whose sum is a multiple of k.',
@@ -1630,6 +1718,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-90',
   title: 'Longest Repeating Character Replacement',
+  companies: ['Google', 'Amazon'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/longest-repeating-character-replacement/',
   description: 'Find the longest substring of one repeated letter you can get by replacing at most k characters.',
@@ -1649,6 +1738,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-91',
   title: 'Permutation in String',
+  companies: ['Amazon', 'Microsoft', 'Meta'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/permutation-in-string/',
   description: 'Return true if s2 contains a permutation of s1 as a substring.',
@@ -1668,6 +1758,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-92',
   title: 'Missing Number',
+  companies: ['Amazon', 'Microsoft', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/missing-number/',
   description: 'Given n distinct numbers in the range 0 to n, return the missing one.',
@@ -1680,6 +1771,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-93',
   title: 'Find the Duplicate Number',
+  companies: ['Amazon', 'Google', 'Microsoft'],
   difficulty: 'Medium',
   leetcodeUrl: 'https://leetcode.com/problems/find-the-duplicate-number/',
   description: 'Find the repeated number without modifying the array and using constant extra space.',
@@ -1701,6 +1793,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-94',
   title: 'Number of Arithmetic Triplets',
+  companies: ['Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/number-of-arithmetic-triplets/',
   description: 'Count triplets in a strictly increasing array where consecutive differences equal diff.',
@@ -1713,6 +1806,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-95',
   title: 'Count Number of Pairs With Absolute Difference K',
+  companies: ['Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/count-number-of-pairs-with-absolute-difference-k/',
   description: 'Count the pairs whose absolute difference equals k.',
@@ -1729,6 +1823,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-96',
   title: 'Sum of Unique Elements',
+  companies: ['Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/sum-of-unique-elements/',
   description: 'Return the sum of the elements that appear exactly once.',
@@ -1741,6 +1836,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-97',
   title: 'Kth Distinct String in an Array',
+  companies: ['Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/kth-distinct-string-in-an-array/',
   description: 'Return the kth string that appears only once, or an empty string.',
@@ -1755,6 +1851,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-98',
   title: 'Count Common Words With One Occurrence',
+  companies: ['Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/count-common-words-with-one-occurrence/',
   description: 'Count the strings that appear exactly once in each of two arrays.',
@@ -1768,6 +1865,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-99',
   title: 'Find the Difference of Two Arrays',
+  companies: ['Amazon', 'Google'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/find-the-difference-of-two-arrays/',
   description: 'Return the distinct values found in only one of the two arrays, as two lists.',
@@ -1780,6 +1878,7 @@ export const hashMapTopic: Topic = {
 {
   id: 'hm-100',
   title: 'Rings and Rods',
+  companies: ['Amazon'],
   difficulty: 'Easy',
   leetcodeUrl: 'https://leetcode.com/problems/rings-and-rods/',
   description: 'Count the rods that hold rings of all three colors.',
