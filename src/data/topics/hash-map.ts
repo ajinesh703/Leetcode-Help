@@ -1939,5 +1939,24 @@ export const hashMapTopic: Topic = {
                 total[name] = total.get(name, 0) + int(count)
         return [f'{n} {d}' for d, n in total.items()]`
 },
+{
+  id: 'hm-104',
+  title: 'Encode and Decode TinyURL',
+  companies: ['Amazon', 'Google', 'Uber'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/encode-and-decode-tinyurl/',
+  description: 'Design a URL shortener that can encode a long URL and decode it back.',
+  language: 'python',
+  solution: `class Codec:
+    def __init__(self):
+        self.urls = []
+
+    def encode(self, longUrl: str) -> str:
+        self.urls.append(longUrl)
+        return 'http://tinyurl.com/' + str(len(self.urls) - 1)
+
+    def decode(self, shortUrl: str) -> str:
+        return self.urls[int(shortUrl.split('/')[-1])]`
+},
     ]
 };
