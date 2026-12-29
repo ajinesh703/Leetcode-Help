@@ -1974,5 +1974,18 @@ export const hashMapTopic: Topic = {
         target = shape(pattern)
         return [w for w in words if shape(w) == target]`
 },
+{
+  id: 'hm-106',
+  title: 'Custom Sort String',
+  companies: ['Meta', 'Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/custom-sort-string/',
+  description: 'Rearrange the characters of s to follow the order given by another string.',
+  language: 'python',
+  solution: `class Solution:
+    def customSortString(self, order: str, s: str) -> str:
+        rank = {c: i for i, c in enumerate(order)}
+        return ''.join(sorted(s, key=lambda c: rank.get(c, len(order))))`
+},
     ]
 };
