@@ -1906,5 +1906,38 @@ export const hashMapTopic: Topic = {
                 table[char] = chr(ord('a') + len(table) - 1)
         return ''.join(table[c] for c in message)`
 },
+{
+  id: 'hm-102',
+  title: 'Unique Morse Code Words',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/unique-morse-code-words/',
+  description: 'Count the different Morse code transformations among the words.',
+  language: 'python',
+  solution: `class Solution:
+    def uniqueMorseRepresentations(self, words: List[str]) -> int:
+        codes = ('.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- '
+                 '-. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..').split()
+        return len({''.join(codes[ord(c) - 97] for c in w) for w in words})`
+},
+{
+  id: 'hm-103',
+  title: 'Subdomain Visit Count',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/subdomain-visit-count/',
+  description: 'Given visit counts for domains, return the total count for every subdomain.',
+  language: 'python',
+  solution: `class Solution:
+    def subdomainVisits(self, cpdomains: List[str]) -> List[str]:
+        total = {}
+        for item in cpdomains:
+            count, domain = item.split()
+            parts = domain.split('.')
+            for i in range(len(parts)):
+                name = '.'.join(parts[i:])
+                total[name] = total.get(name, 0) + int(count)
+        return [f'{n} {d}' for d, n in total.items()]`
+},
     ]
 };
