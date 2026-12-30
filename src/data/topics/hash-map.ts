@@ -2151,5 +2151,29 @@ export const hashMapTopic: Topic = {
             seen[total] = seen.get(total, 0) + 1
         return result`
 },
+{
+  id: 'hm-115',
+  title: 'Subarrays with K Different Integers',
+  companies: ['Amazon', 'Google'],
+  difficulty: 'Hard',
+  leetcodeUrl: 'https://leetcode.com/problems/subarrays-with-k-different-integers/',
+  description: 'Count the subarrays that contain exactly k distinct integers.',
+  language: 'python',
+  solution: `class Solution:
+    def subarraysWithKDistinct(self, nums: List[int], k: int) -> int:
+        def at_most(limit):
+            count = {}
+            left = total = 0
+            for right, num in enumerate(nums):
+                count[num] = count.get(num, 0) + 1
+                while len(count) > limit:
+                    count[nums[left]] -= 1
+                    if count[nums[left]] == 0:
+                        del count[nums[left]]
+                    left += 1
+                total += right - left + 1
+            return total
+        return at_most(k) - at_most(k - 1)`
+},
     ]
 };
