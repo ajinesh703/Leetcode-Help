@@ -2070,5 +2070,31 @@ export const hashMapTopic: Topic = {
                     waiting.setdefault(nxt, []).append(rest)
         return matched`
 },
+{
+  id: 'hm-111',
+  title: 'Time Based Key-Value Store',
+  companies: ['Google', 'Amazon', 'Uber'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/time-based-key-value-store/',
+  description: 'Store values with timestamps and return the latest value at or before a given time.',
+  language: 'python',
+  solution: `class TimeMap:
+    def __init__(self):
+        self.store = {}
+
+    def set(self, key: str, value: str, timestamp: int) -> None:
+        self.store.setdefault(key, []).append((timestamp, value))
+
+    def get(self, key: str, timestamp: int) -> str:
+        items = self.store.get(key, [])
+        left, right = 0, len(items)
+        while left < right:
+            mid = (left + right) // 2
+            if items[mid][0] <= timestamp:
+                left = mid + 1
+            else:
+                right = mid
+        return items[left - 1][1] if left else ''`
+},
     ]
 };
