@@ -2096,5 +2096,24 @@ export const hashMapTopic: Topic = {
                 right = mid
         return items[left - 1][1] if left else ''`
 },
+{
+  id: 'hm-112',
+  title: 'Tuple with Same Product',
+  companies: ['Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/tuple-with-same-product/',
+  description: 'Count tuples (a, b, c, d) of distinct elements where a * b equals c * d.',
+  language: 'python',
+  solution: `class Solution:
+    def tupleSameProduct(self, nums: List[int]) -> int:
+        seen = {}
+        result = 0
+        for i in range(len(nums)):
+            for j in range(i + 1, len(nums)):
+                product = nums[i] * nums[j]
+                result += 8 * seen.get(product, 0)
+                seen[product] = seen.get(product, 0) + 1
+        return result`
+},
     ]
 };
