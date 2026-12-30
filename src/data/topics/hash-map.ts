@@ -2274,5 +2274,18 @@ export const hashMapTopic: Topic = {
                 return person
         return -1`
 },
+{
+  id: 'hm-120',
+  title: 'Minimum Number of Steps to Make Two Strings Anagram',
+  companies: ['Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/minimum-number-of-steps-to-make-two-strings-anagram/',
+  description: 'Return the fewest character replacements needed to make t an anagram of s.',
+  language: 'python',
+  solution: `class Solution:
+    def minSteps(self, s: str, t: str) -> int:
+        from collections import Counter
+        return sum((Counter(s) - Counter(t)).values())`
+},
     ]
 };
