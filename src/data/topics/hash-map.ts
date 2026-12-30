@@ -2238,5 +2238,22 @@ export const hashMapTopic: Topic = {
         unique = sum(set(nums))
         return [sum(nums) - unique, n * (n + 1) // 2 - unique]`
 },
+{
+  id: 'hm-118',
+  title: 'Check If N and Its Double Exist',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/check-if-n-and-its-double-exist/',
+  description: 'Return true if the array has two different indices where one value is double the other.',
+  language: 'python',
+  solution: `class Solution:
+    def checkIfExist(self, arr: List[int]) -> bool:
+        seen = set()
+        for x in arr:
+            if 2 * x in seen or (x % 2 == 0 and x // 2 in seen):
+                return True
+            seen.add(x)
+        return False`
+},
     ]
 };
