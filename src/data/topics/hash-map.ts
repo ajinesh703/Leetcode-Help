@@ -2047,5 +2047,28 @@ export const hashMapTopic: Topic = {
             best = max(best, total)
         return best`
 },
+{
+  id: 'hm-110',
+  title: 'Number of Matching Subsequences',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/number-of-matching-subsequences/',
+  description: 'Count the words that are subsequences of the string s.',
+  language: 'python',
+  solution: `class Solution:
+    def numMatchingSubseq(self, s: str, words: List[str]) -> int:
+        waiting = {}
+        for word in words:
+            waiting.setdefault(word[0], []).append(iter(word[1:]))
+        matched = 0
+        for char in s:
+            for rest in waiting.pop(char, []):
+                nxt = next(rest, None)
+                if nxt is None:
+                    matched += 1
+                else:
+                    waiting.setdefault(nxt, []).append(rest)
+        return matched`
+},
     ]
 };
