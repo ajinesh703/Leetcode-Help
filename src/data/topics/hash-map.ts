@@ -2224,5 +2224,19 @@ export const hashMapTopic: Topic = {
         self.groups.setdefault(1, {})[key] = None
         self.min_freq = 1`
 },
+{
+  id: 'hm-117',
+  title: 'Set Mismatch',
+  companies: ['Amazon'],
+  difficulty: 'Easy',
+  leetcodeUrl: 'https://leetcode.com/problems/set-mismatch/',
+  description: 'One number from 1 to n is duplicated and another is missing. Return both.',
+  language: 'python',
+  solution: `class Solution:
+    def findErrorNums(self, nums: List[int]) -> List[int]:
+        n = len(nums)
+        unique = sum(set(nums))
+        return [sum(nums) - unique, n * (n + 1) // 2 - unique]`
+},
     ]
 };
