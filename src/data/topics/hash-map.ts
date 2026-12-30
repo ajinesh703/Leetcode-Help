@@ -2003,5 +2003,27 @@ export const hashMapTopic: Topic = {
             total += (n + x) // (x + 1) * (x + 1)
         return total`
 },
+{
+  id: 'hm-108',
+  title: 'Fruit Into Baskets',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/fruit-into-baskets/',
+  description: 'Find the longest subarray that contains at most two distinct values.',
+  language: 'python',
+  solution: `class Solution:
+    def totalFruit(self, fruits: List[int]) -> int:
+        count = {}
+        left = 0
+        for fruit in fruits:
+            count[fruit] = count.get(fruit, 0) + 1
+            if len(count) > 2:
+                first = fruits[left]
+                count[first] -= 1
+                if count[first] == 0:
+                    del count[first]
+                left += 1
+        return len(fruits) - left`
+},
     ]
 };
