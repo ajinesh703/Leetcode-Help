@@ -1987,5 +1987,65 @@ export const hashMapTopic: Topic = {
         rank = {c: i for i, c in enumerate(order)}
         return ''.join(sorted(s, key=lambda c: rank.get(c, len(order))))`
 },
+{
+  id: 'hm-107',
+  title: 'Rabbits in Forest',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/rabbits-in-forest/',
+  description: 'Find the minimum number of rabbits consistent with the answers given.',
+  language: 'python',
+  solution: `class Solution:
+    def numRabbits(self, answers: List[int]) -> int:
+        from collections import Counter
+        total = 0
+        for x, n in Counter(answers).items():
+            total += (n + x) // (x + 1) * (x + 1)
+        return total`
+},
+{
+  id: 'hm-108',
+  title: 'Fruit Into Baskets',
+  companies: ['Google', 'Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/fruit-into-baskets/',
+  description: 'Find the longest subarray that contains at most two distinct values.',
+  language: 'python',
+  solution: `class Solution:
+    def totalFruit(self, fruits: List[int]) -> int:
+        count = {}
+        left = 0
+        for fruit in fruits:
+            count[fruit] = count.get(fruit, 0) + 1
+            if len(count) > 2:
+                first = fruits[left]
+                count[first] -= 1
+                if count[first] == 0:
+                    del count[first]
+                left += 1
+        return len(fruits) - left`
+},
+{
+  id: 'hm-109',
+  title: 'Maximum Erasure Value',
+  companies: ['Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/maximum-erasure-value/',
+  description: 'Return the largest sum of a subarray with all unique elements.',
+  language: 'python',
+  solution: `class Solution:
+    def maximumUniqueSubarray(self, nums: List[int]) -> int:
+        seen = set()
+        left = total = best = 0
+        for num in nums:
+            while num in seen:
+                seen.remove(nums[left])
+                total -= nums[left]
+                left += 1
+            seen.add(num)
+            total += num
+            best = max(best, total)
+        return best`
+},
     ]
 };
