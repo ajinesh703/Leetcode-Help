@@ -2133,5 +2133,23 @@ export const hashMapTopic: Topic = {
             seen[key] = seen.get(key, 0) + 1
         return pairs % (10 ** 9 + 7)`
 },
+{
+  id: 'hm-114',
+  title: 'Binary Subarrays With Sum',
+  companies: ['Amazon', 'Google'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/binary-subarrays-with-sum/',
+  description: 'Count the non-empty subarrays of a binary array whose sum equals goal.',
+  language: 'python',
+  solution: `class Solution:
+    def numSubarraysWithSum(self, nums: List[int], goal: int) -> int:
+        seen = {0: 1}
+        total = result = 0
+        for num in nums:
+            total += num
+            result += seen.get(total - goal, 0)
+            seen[total] = seen.get(total, 0) + 1
+        return result`
+},
     ]
 };
