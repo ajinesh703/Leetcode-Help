@@ -2115,5 +2115,23 @@ export const hashMapTopic: Topic = {
                 seen[product] = seen.get(product, 0) + 1
         return result`
 },
+{
+  id: 'hm-113',
+  title: 'Count Nice Pairs in an Array',
+  companies: ['Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/count-nice-pairs-in-an-array/',
+  description: 'Count pairs where nums[i] + rev(nums[j]) equals nums[j] + rev(nums[i]).',
+  language: 'python',
+  solution: `class Solution:
+    def countNicePairs(self, nums: List[int]) -> int:
+        seen = {}
+        pairs = 0
+        for num in nums:
+            key = num - int(str(num)[::-1])
+            pairs += seen.get(key, 0)
+            seen[key] = seen.get(key, 0) + 1
+        return pairs % (10 ** 9 + 7)`
+},
     ]
 };
