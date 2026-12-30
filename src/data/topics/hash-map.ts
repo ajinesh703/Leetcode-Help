@@ -2025,5 +2025,27 @@ export const hashMapTopic: Topic = {
                 left += 1
         return len(fruits) - left`
 },
+{
+  id: 'hm-109',
+  title: 'Maximum Erasure Value',
+  companies: ['Amazon'],
+  difficulty: 'Medium',
+  leetcodeUrl: 'https://leetcode.com/problems/maximum-erasure-value/',
+  description: 'Return the largest sum of a subarray with all unique elements.',
+  language: 'python',
+  solution: `class Solution:
+    def maximumUniqueSubarray(self, nums: List[int]) -> int:
+        seen = set()
+        left = total = best = 0
+        for num in nums:
+            while num in seen:
+                seen.remove(nums[left])
+                total -= nums[left]
+                left += 1
+            seen.add(num)
+            total += num
+            best = max(best, total)
+        return best`
+},
     ]
 };
