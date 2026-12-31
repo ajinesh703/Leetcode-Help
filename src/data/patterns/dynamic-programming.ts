@@ -397,5 +397,21 @@ class Solution:
             return nums[0]
         return max(line(nums[1:]), line(nums[:-1]))`
       },
+            {
+        id: 'dp-22',
+        title: 'Maximum Subarray',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/maximum-subarray/',
+        description: 'Given an integer array nums, return the largest sum of any non-empty subarray.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Microsoft, Apple
+class Solution:
+    def maxSubArray(self, nums: List[int]) -> int:
+        best = cur = nums[0]
+        for x in nums[1:]:
+            cur = max(x, cur + x)
+            best = max(best, cur)
+        return best`
+      },
     ]
 };
