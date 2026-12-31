@@ -413,5 +413,21 @@ class Solution:
             best = max(best, cur)
         return best`
       },
+            {
+        id: 'dp-23',
+        title: 'Coin Change II',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/coin-change-ii/',
+        description: 'Return the number of combinations of coins that make up the amount.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Google, Bloomberg
+class Solution:
+    def change(self, amount: int, coins: List[int]) -> int:
+        dp = [1] + [0] * amount
+        for coin in coins:
+            for x in range(coin, amount + 1):
+                dp[x] += dp[x - coin]
+        return dp[amount]`
+      },
     ]
 };
