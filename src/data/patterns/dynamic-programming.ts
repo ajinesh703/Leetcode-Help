@@ -448,5 +448,26 @@ class Solution:
             dp = nxt
         return dp.get(target, 0)`
       },
+            {
+        id: 'dp-25',
+        title: 'Maximal Square',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/maximal-square/',
+        description: 'In a binary matrix, return the area of the largest square containing only 1s.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Google, Apple
+class Solution:
+    def maximalSquare(self, matrix: List[List[str]]) -> int:
+        dp = [0] * (len(matrix[0]) + 1)
+        side = 0
+        for row in matrix:
+            diag = 0
+            for j, ch in enumerate(row, 1):
+                up = dp[j]
+                dp[j] = 1 + min(up, dp[j - 1], diag) if ch == '1' else 0
+                diag = up
+                side = max(side, dp[j])
+        return side * side`
+      },
     ]
 };
