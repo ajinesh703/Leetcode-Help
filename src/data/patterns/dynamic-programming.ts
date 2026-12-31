@@ -429,5 +429,24 @@ class Solution:
                 dp[x] += dp[x - coin]
         return dp[amount]`
       },
+            {
+        id: 'dp-24',
+        title: 'Target Sum',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/target-sum/',
+        description: 'Put + or - before each number and count the ways to reach target.',
+        language: 'python',
+        solution: `# Asked by: Meta, Amazon, Google
+class Solution:
+    def findTargetSumWays(self, nums: List[int], target: int) -> int:
+        dp = {0: 1}
+        for x in nums:
+            nxt = {}
+            for s, ways in dp.items():
+                for t in (s + x, s - x):
+                    nxt[t] = nxt.get(t, 0) + ways
+            dp = nxt
+        return dp.get(target, 0)`
+      },
     ]
 };
