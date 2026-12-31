@@ -378,5 +378,24 @@ export const dynamicProgrammingPattern: Pattern = {
                     dp[i][j] = dp[i - 1][j - 1]
         return dp[m][n]`
       },
+            {
+        id: 'dp-21',
+        title: 'House Robber II',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/house-robber-ii/',
+        description: 'Houses are arranged in a circle. Return the maximum money you can rob without robbing two adjacent houses.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Microsoft, Google
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+        def line(arr):
+            a = b = 0
+            for x in arr:
+                a, b = b, max(b, a + x)
+            return b
+        if len(nums) == 1:
+            return nums[0]
+        return max(line(nums[1:]), line(nums[:-1]))`
+      },
     ]
 };
