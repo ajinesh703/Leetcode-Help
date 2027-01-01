@@ -549,5 +549,22 @@ class Solution:
                 dp[j] = top or left
         return dp[n]`
       },
+            {
+        id: 'dp-30',
+        title: 'Distinct Subsequences',
+        difficulty: 'Hard',
+        leetcodeUrl: 'https://leetcode.com/problems/distinct-subsequences/',
+        description: 'Return the number of distinct subsequences of s that equal t.',
+        language: 'python',
+        solution: `# Asked by: Google, Amazon, Uber
+class Solution:
+    def numDistinct(self, s: str, t: str) -> int:
+        dp = [1] + [0] * len(t)
+        for ch in s:
+            for j in range(len(t), 0, -1):
+                if ch == t[j - 1]:
+                    dp[j] += dp[j - 1]
+        return dp[-1]`
+      },
     ]
 };
