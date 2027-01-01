@@ -884,5 +884,24 @@ class Solution:
                 diag = up
         return dp[-1]`
       },
+            {
+        id: 'dp-49',
+        title: 'Delete Operation for Two Strings',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/delete-operation-for-two-strings/',
+        description: 'Return the minimum deletions needed to make two strings equal.',
+        language: 'python',
+        solution: `# Asked by: Google, Amazon
+class Solution:
+    def minDistance(self, word1: str, word2: str) -> int:
+        dp = [0] * (len(word2) + 1)
+        for a in word1:
+            diag = 0
+            for j, b in enumerate(word2, 1):
+                up = dp[j]
+                dp[j] = diag + 1 if a == b else max(up, dp[j - 1])
+                diag = up
+        return len(word1) + len(word2) - 2 * dp[-1]`
+      },
     ]
 };
