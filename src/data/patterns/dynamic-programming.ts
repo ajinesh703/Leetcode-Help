@@ -597,5 +597,20 @@ class Solution:
             res.append([1] + [a + b for a, b in zip(row, row[1:])] + [1])
         return res`
       },
+            {
+        id: 'dp-33',
+        title: 'Counting Bits',
+        difficulty: 'Easy',
+        leetcodeUrl: 'https://leetcode.com/problems/counting-bits/',
+        description: 'For every number from 0 to n, count the 1 bits in its binary form.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Microsoft
+class Solution:
+    def countBits(self, n: int) -> List[int]:
+        dp = [0] * (n + 1)
+        for i in range(1, n + 1):
+            dp[i] = dp[i >> 1] + (i & 1)
+        return dp`
+      },
     ]
 };
