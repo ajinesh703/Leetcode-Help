@@ -683,5 +683,20 @@ class Solution:
                     dp[i][j] = max(dp[i][j], dp[i - z][j - o] + 1)
         return dp[m][n]`
       },
+            {
+        id: 'dp-38',
+        title: 'Longest String Chain',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/longest-string-chain/',
+        description: 'Find the longest chain of words where each word adds one letter to the previous word.',
+        language: 'python',
+        solution: `# Asked by: Google, Amazon, Microsoft
+class Solution:
+    def longestStrChain(self, words: List[str]) -> int:
+        dp = {}
+        for w in sorted(words, key=len):
+            dp[w] = max(dp.get(w[:i] + w[i + 1:], 0) + 1 for i in range(len(w)))
+        return max(dp.values())`
+      },
     ]
 };
