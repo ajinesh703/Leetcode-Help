@@ -507,5 +507,23 @@ class Solution:
                 diag = old
         return dp[-1]`
       },
+            {
+        id: 'dp-28',
+        title: 'Perfect Squares',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/perfect-squares/',
+        description: 'Return the fewest perfect squares that sum to n.',
+        language: 'python',
+        solution: `# Asked by: Google, Amazon, Microsoft
+class Solution:
+    def numSquares(self, n: int) -> int:
+        dp = [0] + [n] * n
+        for i in range(1, n + 1):
+            j = 1
+            while j * j <= i:
+                dp[i] = min(dp[i], dp[i - j * j] + 1)
+                j += 1
+        return dp[n]`
+      },
     ]
 };
