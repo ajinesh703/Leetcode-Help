@@ -847,5 +847,23 @@ class Solution:
                 dp[i][d] = dp[j].get(d, 1) + 1
         return max(max(x.values()) for x in dp[1:])`
       },
+            {
+        id: 'dp-47',
+        title: 'Maximum Length of Repeated Subarray',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/maximum-length-of-repeated-subarray/',
+        description: 'Return the length of the longest subarray that appears in both arrays.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Google
+class Solution:
+    def findLength(self, nums1: List[int], nums2: List[int]) -> int:
+        dp = [0] * (len(nums2) + 1)
+        best = 0
+        for x in nums1:
+            for j in range(len(nums2), 0, -1):
+                dp[j] = dp[j - 1] + 1 if x == nums2[j - 1] else 0
+                best = max(best, dp[j])
+        return best`
+      },
     ]
 };
