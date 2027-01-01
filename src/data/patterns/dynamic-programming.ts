@@ -469,5 +469,22 @@ class Solution:
                 side = max(side, dp[j])
         return side * side`
       },
+            {
+        id: 'dp-26',
+        title: 'Minimum Path Sum',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/minimum-path-sum/',
+        description: 'Find the minimum sum path from top-left to bottom-right, moving only right or down.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Google, Goldman Sachs
+class Solution:
+    def minPathSum(self, grid: List[List[int]]) -> int:
+        dp = [float('inf')] * len(grid[0])
+        dp[0] = 0
+        for row in grid:
+            for j, x in enumerate(row):
+                dp[j] = x + (min(dp[j], dp[j - 1]) if j else dp[j])
+        return dp[-1]`
+      },
     ]
 };
