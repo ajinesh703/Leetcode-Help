@@ -716,5 +716,20 @@ class Solution:
             a, b = b, max(b, a + p)
         return b`
       },
+            {
+        id: 'dp-40',
+        title: 'Minimum Falling Path Sum',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/minimum-falling-path-sum/',
+        description: 'Find the minimum sum of a falling path through a square matrix.',
+        language: 'python',
+        solution: `# Asked by: Google, Amazon
+class Solution:
+    def minFallingPathSum(self, matrix: List[List[int]]) -> int:
+        dp = matrix[0][:]
+        for row in matrix[1:]:
+            dp = [x + min(dp[max(0, j - 1):j + 2]) for j, x in enumerate(row)]
+        return min(dp)`
+      },
     ]
 };
