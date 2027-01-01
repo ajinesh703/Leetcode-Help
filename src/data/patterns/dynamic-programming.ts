@@ -665,5 +665,23 @@ class Solution:
                     dp[t] += dp[t - x]
         return dp[target]`
       },
+            {
+        id: 'dp-37',
+        title: 'Ones and Zeroes',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/ones-and-zeroes/',
+        description: 'Find the largest subset of binary strings using at most m zeros and n ones.',
+        language: 'python',
+        solution: `# Asked by: Google, Amazon
+class Solution:
+    def findMaxForm(self, strs: List[str], m: int, n: int) -> int:
+        dp = [[0] * (n + 1) for _ in range(m + 1)]
+        for s in strs:
+            z, o = s.count('0'), s.count('1')
+            for i in range(m, z - 1, -1):
+                for j in range(n, o - 1, -1):
+                    dp[i][j] = max(dp[i][j], dp[i - z][j - o] + 1)
+        return dp[m][n]`
+      },
     ]
 };
