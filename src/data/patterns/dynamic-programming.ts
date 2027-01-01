@@ -731,5 +731,27 @@ class Solution:
             dp = [x + min(dp[max(0, j - 1):j + 2]) for j, x in enumerate(row)]
         return min(dp)`
       },
+            {
+        id: 'dp-41',
+        title: 'Number of Longest Increasing Subsequence',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/number-of-longest-increasing-subsequence/',
+        description: 'Return how many longest strictly increasing subsequences exist.',
+        language: 'python',
+        solution: `# Asked by: Meta, Amazon
+class Solution:
+    def findNumberOfLIS(self, nums: List[int]) -> int:
+        n = len(nums)
+        length, count = [1] * n, [1] * n
+        for i in range(n):
+            for j in range(i):
+                if nums[j] < nums[i]:
+                    if length[j] + 1 > length[i]:
+                        length[i], count[i] = length[j] + 1, count[j]
+                    elif length[j] + 1 == length[i]:
+                        count[i] += count[j]
+        best = max(length)
+        return sum(c for l, c in zip(length, count) if l == best)`
+      },
     ]
 };
