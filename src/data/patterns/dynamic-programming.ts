@@ -486,5 +486,26 @@ class Solution:
                 dp[j] = x + (min(dp[j], dp[j - 1]) if j else dp[j])
         return dp[-1]`
       },
+            {
+        id: 'dp-27',
+        title: 'Longest Palindromic Subsequence',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/longest-palindromic-subsequence/',
+        description: 'Return the length of the longest palindromic subsequence in s.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Microsoft, LinkedIn
+class Solution:
+    def longestPalindromeSubseq(self, s: str) -> int:
+        n = len(s)
+        dp = [0] * n
+        for i in range(n - 1, -1, -1):
+            dp[i] = 1
+            diag = 0
+            for j in range(i + 1, n):
+                old = dp[j]
+                dp[j] = diag + 2 if s[i] == s[j] else max(old, dp[j - 1])
+                diag = old
+        return dp[-1]`
+      },
     ]
 };
