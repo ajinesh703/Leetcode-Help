@@ -648,5 +648,22 @@ class Solution:
                     dp[j] += dp[j - 1]
         return dp[-1]`
       },
+            {
+        id: 'dp-36',
+        title: 'Combination Sum IV',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/combination-sum-iv/',
+        description: 'Count the ordered combinations of nums that add up to target.',
+        language: 'python',
+        solution: `# Asked by: Google, Amazon, Meta
+class Solution:
+    def combinationSum4(self, nums: List[int], target: int) -> int:
+        dp = [1] + [0] * target
+        for t in range(1, target + 1):
+            for x in nums:
+                if x <= t:
+                    dp[t] += dp[t - x]
+        return dp[target]`
+      },
     ]
 };
