@@ -865,5 +865,24 @@ class Solution:
                 best = max(best, dp[j])
         return best`
       },
+            {
+        id: 'dp-48',
+        title: 'Uncrossed Lines',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/uncrossed-lines/',
+        description: 'Return the maximum number of non-crossing lines connecting equal numbers in two arrays.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Uber
+class Solution:
+    def maxUncrossedLines(self, nums1: List[int], nums2: List[int]) -> int:
+        dp = [0] * (len(nums2) + 1)
+        for x in nums1:
+            diag = 0
+            for j, y in enumerate(nums2, 1):
+                up = dp[j]
+                dp[j] = diag + 1 if x == y else max(up, dp[j - 1])
+                diag = up
+        return dp[-1]`
+      },
     ]
 };
