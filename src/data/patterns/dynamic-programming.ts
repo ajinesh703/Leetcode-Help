@@ -903,5 +903,24 @@ class Solution:
                 diag = up
         return len(word1) + len(word2) - 2 * dp[-1]`
       },
+            {
+        id: 'dp-50',
+        title: 'Minimum ASCII Delete Sum for Two Strings',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/',
+        description: 'Return the lowest ASCII sum of deleted characters needed to make two strings equal.',
+        language: 'python',
+        solution: `# Asked by: Google, Microsoft
+class Solution:
+    def minimumDeleteSum(self, s1: str, s2: str) -> int:
+        dp = [0] * (len(s2) + 1)
+        for a in s1:
+            diag = 0
+            for j, b in enumerate(s2, 1):
+                up = dp[j]
+                dp[j] = diag + ord(a) if a == b else max(up, dp[j - 1])
+                diag = up
+        return sum(map(ord, s1 + s2)) - 2 * dp[-1]`
+      },
     ]
 };
