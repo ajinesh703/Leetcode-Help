@@ -698,5 +698,23 @@ class Solution:
             dp[w] = max(dp.get(w[:i] + w[i + 1:], 0) + 1 for i in range(len(w)))
         return max(dp.values())`
       },
+            {
+        id: 'dp-39',
+        title: 'Delete and Earn',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/delete-and-earn/',
+        description: 'Earn points by taking a number, which deletes all values one less and one more.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Google
+class Solution:
+    def deleteAndEarn(self, nums: List[int]) -> int:
+        points = [0] * (max(nums) + 1)
+        for x in nums:
+            points[x] += x
+        a = b = 0
+        for p in points:
+            a, b = b, max(b, a + p)
+        return b`
+      },
     ]
 };
