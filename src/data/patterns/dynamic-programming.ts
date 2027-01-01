@@ -753,5 +753,23 @@ class Solution:
         best = max(length)
         return sum(c for l, c in zip(length, count) if l == best)`
       },
+            {
+        id: 'dp-42',
+        title: 'Wiggle Subsequence',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/wiggle-subsequence/',
+        description: 'Return the length of the longest subsequence whose differences alternate in sign.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Google
+class Solution:
+    def wiggleMaxLength(self, nums: List[int]) -> int:
+        up = down = 1
+        for a, b in zip(nums, nums[1:]):
+            if b > a:
+                up = down + 1
+            elif b < a:
+                down = up + 1
+        return max(up, down)`
+      },
     ]
 };
