@@ -810,5 +810,25 @@ class Solution:
                     best = max(best, i - stack[-1])
         return best`
       },
+            {
+        id: 'dp-45',
+        title: 'Russian Doll Envelopes',
+        difficulty: 'Hard',
+        leetcodeUrl: 'https://leetcode.com/problems/russian-doll-envelopes/',
+        description: 'Find the maximum number of envelopes that can be nested inside one another.',
+        language: 'python',
+        solution: `# Asked by: Google, Amazon, Microsoft
+class Solution:
+    def maxEnvelopes(self, envelopes: List[List[int]]) -> int:
+        from bisect import bisect_left
+        tails = []
+        for _, h in sorted(envelopes, key=lambda e: (e[0], -e[1])):
+            i = bisect_left(tails, h)
+            if i == len(tails):
+                tails.append(h)
+            else:
+                tails[i] = h
+        return len(tails)`
+      },
     ]
 };
