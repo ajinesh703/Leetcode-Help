@@ -628,5 +628,25 @@ class Solution:
                 i += 1
         return i == len(s)`
       },
+            {
+        id: 'dp-35',
+        title: 'Unique Paths II',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/unique-paths-ii/',
+        description: 'Count paths from top-left to bottom-right in a grid with obstacles, moving only right or down.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Google, Bloomberg
+class Solution:
+    def uniquePathsWithObstacles(self, grid: List[List[int]]) -> int:
+        dp = [0] * len(grid[0])
+        dp[0] = 1
+        for row in grid:
+            for j, cell in enumerate(row):
+                if cell == 1:
+                    dp[j] = 0
+                elif j > 0:
+                    dp[j] += dp[j - 1]
+        return dp[-1]`
+      },
     ]
 };
