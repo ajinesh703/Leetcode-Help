@@ -787,5 +787,28 @@ class Solution:
             hold = max(hold, cash - p)
         return cash`
       },
+            {
+        id: 'dp-44',
+        title: 'Longest Valid Parentheses',
+        difficulty: 'Hard',
+        leetcodeUrl: 'https://leetcode.com/problems/longest-valid-parentheses/',
+        description: 'Return the length of the longest valid parentheses substring.',
+        language: 'python',
+        solution: `# Asked by: Amazon, Google, Microsoft
+class Solution:
+    def longestValidParentheses(self, s: str) -> int:
+        stack = [-1]
+        best = 0
+        for i, ch in enumerate(s):
+            if ch == '(':
+                stack.append(i)
+            else:
+                stack.pop()
+                if not stack:
+                    stack.append(i)
+                else:
+                    best = max(best, i - stack[-1])
+        return best`
+      },
     ]
 };
