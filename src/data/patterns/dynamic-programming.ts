@@ -830,5 +830,22 @@ class Solution:
                 tails[i] = h
         return len(tails)`
       },
+            {
+        id: 'dp-46',
+        title: 'Longest Arithmetic Subsequence',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/longest-arithmetic-subsequence/',
+        description: 'Return the length of the longest arithmetic subsequence in nums.',
+        language: 'python',
+        solution: `# Asked by: Google, Amazon
+class Solution:
+    def longestArithSeqLength(self, nums: List[int]) -> int:
+        dp = [{} for _ in nums]
+        for i in range(len(nums)):
+            for j in range(i):
+                d = nums[i] - nums[j]
+                dp[i][d] = dp[j].get(d, 1) + 1
+        return max(max(x.values()) for x in dp[1:])`
+      },
     ]
 };
